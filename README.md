@@ -14,8 +14,8 @@
 
 ## 0. 下载与安装
 
-到仓库的 [**Releases**](../../releases) 页面下载最新的 `fitshape-x.y.apk`，传到手机上点击安装即可
-（首次需允许「安装未知应用」）。
+到 [**Releases**](https://github.com/HoneyTitan/fitshape/releases) 页面下载最新的 `fitshape-x.y.apk`，
+传到手机上点击安装即可（首次需允许「安装未知应用」）。
 
 装好后每次发新版，App 会在启动时自己发现并提示，点一次「立即更新」就会后台下载、
 自动弹出安装界面——不需要再连电脑。
