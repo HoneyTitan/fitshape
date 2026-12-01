@@ -508,3 +508,25 @@ Compose 把「68.0」和「 kg」渲染成两个节点，旧校验只在同一�
 248.5 → 248.8 → 247.9，波动 <1；不存在白闪尖峰。点击仍正常切换展开状态，无 FATAL。
 
 `gradle :app:testDebugUnitTest :app:assembleDebug`：**112 项 0 失败**。
+## 19. 发布到 GitHub（2026-12-01）
+
+- 仓库：https://github.com/HoneyTitan/fitshape （公开）
+- Release：https://github.com/HoneyTitan/fitshape/releases/tag/v1.4
+- APK：`fitshape-1.4.apk`（16.5 MB，`application/vnd.android.package-archive`）
+- 更新清单：`tools/updateserve/manifest.json`（App 从 raw.githubusercontent 读取）
+
+### 实测
+
+| 检查 | 结果 |
+|---|---|
+| 仓库页面 | HTTP 200 |
+| Release 资产 | 16.5 MB，单独下载 URL 可用 |
+| APK 直链 | HTTP 200，Content-Type 正确 |
+| App 读取线上清单 | 显示「已是新版本」（versionCode 5 对比 5，判定正确） |
+
+### 说明
+
+- 公开仓库的 Release 资产无需登录即可下载，因此自动更新链路可直接用
+  （私有仓库做不到：资产需要令牌，App 没有也不该有）
+- 仓库已排除：`local.properties`、`app/build/`、`*.apk`、已删除的 3D 模块遗留资源、
+  测试期临时 UI dump；入库 412 文件 / 45.4 MB

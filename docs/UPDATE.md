@@ -1,4 +1,4 @@
-# 发布与自动更新
+﻿# 发布与自动更新
 
 ## 用户侧是什么体验（这就是全部）
 
@@ -123,3 +123,49 @@ adb shell appops set com.fitshape REQUEST_INSTALL_PACKAGES allow
 > 注意：本项目早期是「完全离线、无网络权限」。为支持自动更新新增了
 > `INTERNET` 与 `REQUEST_INSTALL_PACKAGES` 两个权限，这是用户明确要求的功能，
 > 数据本身仍然全部存在本地、不上传。
+
+---
+
+## 本项目当前的发布方式（GitHub）
+
+仓库：[`HoneyTitan/fitshape`](https://github.com/HoneyTitan/fitshape)（公开）
+
+更新链路：
+
+```
+App 启动
+  └─ GET https://raw.githubusercontent.com/HoneyTitan/fitshape/main/tools/updateserve/manifest.json
+       └─ versionCode 比当前大？
+            └─ 下载 https://github.com/HoneyTitan/fitshape/releases/download/vX.Y/fitshape-X.Y.apk
+                 └─ SHA-256 校验 → 拉起系统安装
+```
+
+### 每次发版步骤
+
+```powershell
+$env:JAVA_HOME='F:\DevTools\jdk-17'
+
+# 1) 改 app/build.gradle.kts：versionCode +1，versionName 改成新版本
+# 2) 打包（更新地址固定指向本仓库的清单）
+F:\DevTools\gradle-8.9\bin\gradle.bat :app:assembleDebug `
+  -PupdateUrl=https://raw.githubusercontent.com/HoneyTitan/fitshape/main/tools/updateserve/manifest.json
+
+# 3) 建 Release 并上传 APK
+gh release create vX.Y app/build/outputs/apk/debug/app-debug.apk `
+  --title "vX.Y …" --notes-file docs/RELEASE-X.Y.md
+
+# 4) 重新生成清单（versionCode 必须与 APK 一致）
+python tools/make_update_manifest.py `
+  --apk app/build/outputs/apk/debug/app-debug.apk `
+  --base-url https://github.com/HoneyTitan/fitshape/releases/download/vX.Y `
+  --name fitshape-X.Y.apk --out tools/updateserve --changelog "…"
+
+# 5) 提交清单，GitHub raw 生效后用户打开 App 就会看到更新
+git add tools/updateserve/manifest.json && git commit -m "发布 vX.Y" && git push
+```
+
+注意事项：
+
+- `manifest.json` 里的 `versionCode` 必须和上传的 APK 完全一致，否则要么不提示、要么下到旧包
+- 清单走 `raw.githubusercontent.com`，CDN 有几分钟缓存；刚推完没立刻生效是正常的
+- APK 传在 Release 资产里而不是提交进 git（仓库里 `*.apk` 已忽略）
