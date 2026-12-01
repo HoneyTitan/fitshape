@@ -1,10 +1,10 @@
 {
   "versionCode": 5,
   "versionName": "1.4",
-  "apkUrl": "http://127.0.0.1:8000/fitshape-1.4.apk",
-  "sha256": "32688b591355a48adc7465c3d5893c30cd03bf74222c8a7922632c45e10d222a",
-  "sizeBytes": 17294995,
-  "changelog": "一键更新：后台下载后自动弹出安装",
+  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.4/fitshape-1.4.apk",
+  "sha256": "f1ace8824d8e7d8134f5483ea75906adcc7b46cd130dffc1d56a99fba70c97a0",
+  "sizeBytes": 17295051,
+  "changelog": "v1.4：Apple 式视觉重做；计划按第几次训练推进（顺延/自动续轮）；训练打卡日历；一键更新。",
   "minSdk": 26,
   "mandatory": false
 }
