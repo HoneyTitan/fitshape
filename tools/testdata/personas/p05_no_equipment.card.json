@@ -1,0 +1,39 @@
+{
+  "id": "p05_no_equipment",
+  "name": "租房徒手党·小何",
+  "story": "26岁男，无器械，体脂20%，想在家练出线条，经常熬夜失眠。",
+  "profile": {
+    "gender": "MALE",
+    "age": 26,
+    "heightCm": 175.0,
+    "startWeightKg": 72.0,
+    "bodyFatPct": 20.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "LIGHT",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "M_LEAN",
+    "focus": [
+      "ARMS",
+      "SHOULDERS"
+    ],
+    "equipment": [],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 13.0,
+    "ratePct": 0.75
+  },
+  "health": {
+    "conditions": [],
+    "tabooFoods": [],
+    "note": "长期失眠"
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_bodyweight_only": "计划不得含需器械动作",
+    "expect_nonempty": "计划必须有动作（不能空计划）",
+    "expect_beginner_sets": "新手组次不应过高"
+  },
+  "meals": []
+}

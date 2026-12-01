@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "profile": {
+    "gender": "FEMALE",
+    "age": 31,
+    "heightCm": 160.0,
+    "startWeightKg": 66.0,
+    "bodyFatPct": 29.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "HIGH",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "F_SLIM",
+    "focus": [
+      "FULL",
+      "WAIST"
+    ],
+    "equipment": [
+      "MAT",
+      "BAND"
+    ],
+    "targetWeightKg": 60.1,
+    "targetBodyFatPct": 22.0,
+    "ratePct": 0.5,
+    "createdAt": 1796004193746
+  },
+  "plan": {
+    "days": [
+      {
+        "index": 0,
+        "title": "上肢 A",
+        "focus": "上肢 · 胸背肩臂",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "knee_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "door_towel_pulldown",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "pike_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "table_inverted_row",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "wall_angel",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      },
+      {
+        "index": 1,
+        "title": "下肢 A",
+        "focus": "下肢 · 蹲 · 髋 · 弓步",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "bodyweight_squat",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "glute_bridge",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "standing_calf_raise",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      },
+      {
+        "index": 2,
+        "title": "上肢 B",
+        "focus": "上肢 · 胸背肩臂",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "knee_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "door_towel_pulldown",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "pike_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "table_inverted_row",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "wall_angel",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      }
+    ],
+    "rationale": "按每周 4 天安排「上/下分化」，训练日：周一、周二、周四、周五。当前阶段「减脂」：复合动作打底 + 中高次数，训练后补 15–20 分钟低强度有氧，优先保住肌肉。每周同一动作做到「+1 次」或「+2.5% 重量」即为进步；第 4 周把组数减 40% 做减量周。",
+    "generatedAt": 1796004714504,
+    "phaseNote": "减脂期：蛋白质优先，训练日不要空腹硬练。",
+    "cycleStartDate": "2026-12-01",
+    "cycleIndex": 1,
+    "skippedDates": []
+  },
+  "meals": [],
+  "logs": [
+    {
+      "date": "2026-12-01",
+      "weightKg": 66.0,
+      "bodyFatPct": 29.0,
+      "waistCm": null,
+      "note": "素材初始",
+      "source": "manual"
+    },
+    {
+      "date": "2026-11-30",
+      "weightKg": 66.4,
+      "bodyFatPct": 29.2,
+      "waistCm": null,
+      "note": "",
+      "source": "manual"
+    }
+  ],
+  "workouts": [],
+  "waterMl": 0,
+  "draft": null,
+  "dailyActivity": [
+    {
+      "date": "2026-12-01",
+      "sleepH": 7.0,
+      "workStudyH": 8.0,
+      "choresH": 1.5,
+      "leisureH": 3.0,
+      "steps": 0,
+      "source": "estimate"
+    }
+  ],
+  "undoableWorkoutIds": [],
+  "healthProfile": {
+    "conditions": [],
+    "tabooFoods": [],
+    "note": "长期失眠"
+  },
+  "tabooReminded": []
+}

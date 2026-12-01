@@ -1,0 +1,39 @@
+{
+  "id": "p06_extreme_underweight",
+  "name": "偏瘦恢复者·小赵",
+  "story": "20岁女，BMI 17，想长点肉，不应给减脂缺口。",
+  "profile": {
+    "gender": "FEMALE",
+    "age": 20,
+    "heightCm": 168.0,
+    "startWeightKg": 48.0,
+    "bodyFatPct": 16.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "MODERATE",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "F_SLIM",
+    "focus": [
+      "FULL"
+    ],
+    "equipment": [
+      "DUMBBELL"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 18.0,
+    "ratePct": 1.0
+  },
+  "health": {
+    "conditions": [],
+    "tabooFoods": [],
+    "note": ""
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_no_cut": "BMI<18.5 绝不能判减脂缺口",
+    "expect_safety_note": "应给出健康优先提示"
+  },
+  "meals": []
+}

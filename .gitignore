@@ -1,0 +1,53 @@
+# ---- Android / Gradle ----
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+*.hprof
+local.properties
+
+# ---- IDE ----
+.idea/
+*.ipr
+*.iws
+.DS_Store
+
+# ---- 构建产物（APK 走 GitHub Releases，不进仓库）----
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ---- 测试期的临时 UI dump（会在根目录堆积，不进版本库）----
+/*.xml
+/ui_*.xml
+
+# ---- 本地更新测试用的临时目录内容（清单结构示例保留）----
+tools/updateserve/*.apk
+
+# ---- 日志 ----
+*.log
+
+# ---- 已移除的 3D 人体模块遗留资源（产品已删除该功能，仅本地留存）----
+assets-src/
+tools/*.bin
+tools/build_body_glb.py
+tools/snap_3d.py
+tools/verify_3d.py
+tools/drive_3d.py
+tools/snap_xray_only.py
+tools/verify_xray.py
+tools/bl_*.py
+tools/export_body_*.py
+tools/make_body_textures.py
+tools/body_*.png
+
+# ---- 测试过程中的临时截图（结论已进 docs/screenshots 与 org/）----
+tools/screen*.png
+tools/client*.png
+tools/home.png
+tools/dl_dialog.png
+tools/shots/

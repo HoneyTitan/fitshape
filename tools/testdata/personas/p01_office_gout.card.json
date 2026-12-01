@@ -1,0 +1,58 @@
+{
+  "id": "p01_office_gout",
+  "name": "痛风上班族·老周",
+  "story": "45岁男，久坐，体脂28%，有痛风，器械只有瑜伽垫。想减肚子。",
+  "profile": {
+    "gender": "MALE",
+    "age": 45,
+    "heightCm": 170.0,
+    "startWeightKg": 88.0,
+    "bodyFatPct": 28.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "SEDENTARY",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "M_SLIM",
+    "focus": [
+      "WAIST",
+      "BELLY"
+    ],
+    "equipment": [
+      "MAT"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 15.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [
+      "痛风"
+    ],
+    "tabooFoods": [
+      "动物内脏",
+      "浓肉汤"
+    ],
+    "note": ""
+  },
+  "workouts": [
+    [
+      "全身 A",
+      12,
+      180,
+      12,
+      20
+    ]
+  ],
+  "checkpoints": {
+    "expect_cardio": "高体脂应给更多有氧（>=20分钟）",
+    "expect_avoid": "蛋白推荐不得出现虾/贝类/内脏",
+    "expect_taboo_hit": "啤酒必须命中痛风忌口",
+    "expect_no_bulk": "不应判为增肌期"
+  },
+  "meals": [
+    "啤酒",
+    "炸鸡"
+  ]
+}

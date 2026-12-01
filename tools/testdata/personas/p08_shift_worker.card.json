@@ -1,0 +1,41 @@
+{
+  "id": "p08_shift_worker",
+  "name": "倒班护士·小陈",
+  "story": "31岁女，三班倒，睡眠不足，一直很累，想减脂。",
+  "profile": {
+    "gender": "FEMALE",
+    "age": 31,
+    "heightCm": 160.0,
+    "startWeightKg": 66.0,
+    "bodyFatPct": 29.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "HIGH",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "F_SLIM",
+    "focus": [
+      "FULL",
+      "WAIST"
+    ],
+    "equipment": [
+      "MAT",
+      "BAND"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 22.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [],
+    "tabooFoods": [],
+    "note": "长期失眠"
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_tired_branch": "疲劳分支应可降低强度",
+    "expect_cut": "体脂高应判减脂"
+  },
+  "meals": []
+}

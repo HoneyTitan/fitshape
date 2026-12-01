@@ -1,0 +1,24 @@
+﻿  arm axis: shoulder=(20.4, 135.0) hand=(60.4, 92.5)
+EXPORT male verts=33640 (base 32078) tris=64152 size=2.76MB height=1.696
+  mask0 n= 1357 (4.0%) |x|=8.6 up=103.1 front=-4.6
+  mask1 n=  369 (1.1%) |x|=8.2 up=84.7 front=6.2
+  mask2 n= 1203 (3.6%) |x|=8.3 up=122.0 front=-7.6
+  mask3 n= 1556 (4.6%) |x|=13.4 up=59.6 front=3.3
+  mask4 n= 2011 (6.0%) |x|=18.5 up=23.6 front=6.7
+  mask5 n= 1847 (5.5%) |x|=29.4 up=123.8 front=3.5
+  mask6 n= 3455 (10.3%) |x|=47.4 up=102.5 front=-5.8
+  arm axis: shoulder=(17.9, 135.7) hand=(52.2, 95.5)
+EXPORT female verts=33640 (base 32078) tris=64152 size=2.76MB height=1.707
+  mask0 n= 1546 (4.6%) |x|=8.1 up=103.1 front=-5.2
+  mask1 n=  261 (0.8%) |x|=9.4 up=85.5 front=4.0
+  mask2 n= 1639 (4.9%) |x|=8.7 up=125.7 front=-3.6
+  mask3 n= 1302 (3.9%) |x|=11.5 up=58.8 front=3.3
+  mask4 n= 2439 (7.3%) |x|=14.6 up=23.5 front=6.1
+  mask5 n= 1864 (5.5%) |x|=26.7 up=126.0 front=3.5
+  mask6 n= 2928 (8.7%) |x|=43.9 up=107.0 front=-9.1
+[{"name": "male", "verts": 33640, "tris": 64152}, {"name": "female", "verts": 33640, "tris": 64152}]
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 03:32:43)
+Read blend: "F:\DevTools\downloads\morphable\Morphable Male + Female - Stylised Base Mesh\3D Scan Store - Morphable Stylised Male\Blender\Blender_Scene.blend"
+Read blend: "F:\DevTools\downloads\morphable\Morphable Male + Female - Stylised Base Mesh\3D Scan Store - Morphable Stylised Female\Blender\Blender_Scene.blend"
+
+Blender quit

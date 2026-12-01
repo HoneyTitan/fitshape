@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">健身计划</string>
+    <!-- update_manifest_url 由 app/build.gradle.kts 的 resValue 生成（-PupdateUrl=...），
+         不在此处定义，避免重复资源。 -->
+</resources>

@@ -1,0 +1,55 @@
+{
+  "id": "p02_young_athlete",
+  "name": "增肌大学生·小林",
+  "story": "22岁男，体脂12%，常去健身房，目标大肌肉，想系统增肌。",
+  "profile": {
+    "gender": "MALE",
+    "age": 22,
+    "heightCm": 178.0,
+    "startWeightKg": 68.0,
+    "bodyFatPct": 12.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "HIGH",
+    "experience": "INTERMEDIATE",
+    "weeklyDays": 5,
+    "goal": "M_MUSCULAR",
+    "focus": [
+      "STRENGTH",
+      "CHEST",
+      "ARMS"
+    ],
+    "equipment": [
+      "BARBELL",
+      "DUMBBELL",
+      "BENCH",
+      "MACHINE"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 10.0,
+    "ratePct": 0.75
+  },
+  "health": {
+    "conditions": [],
+    "tabooFoods": [],
+    "note": ""
+  },
+  "workouts": [
+    [
+      "推 A",
+      60,
+      320,
+      24,
+      24
+    ]
+  ],
+  "checkpoints": {
+    "expect_bulk": "体脂低于目标应判增肌期",
+    "expect_cardio_zero": "增肌期不应安排额外有氧",
+    "expect_compound": "计划应含复合动作"
+  },
+  "meals": [
+    "鸡胸肉"
+  ]
+}

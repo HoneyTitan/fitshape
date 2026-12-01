@@ -1,0 +1,22 @@
+﻿mesh male: verts=33640 tris=64152 morphs=2 masks=7 meta=(1.208, 1.696, 0.334, 0.7, 0.6, 0.5, 0.82, 1.0)
+  morph0 (heavy): mean=0.029 p50=0.016 p99=0.169 max=0.241  verts>0.30m=0
+  morph1 (skinny): mean=0.016 p50=0.013 p99=0.053 max=0.059  verts>0.30m=0
+  bbox pos x=[-0.604,0.604] y=[0.000,1.696] z=[-0.145,0.190]
+  mask abdomen  n= 1357 centroid x=-0.1cm y=103.2cm z=4.6cm
+  mask glute    n=  399 centroid x=0.1cm y=84.4cm z=-5.9cm
+  mask chest    n= 1204 centroid x=-0.2cm y=122.1cm z=7.6cm
+  mask thigh    n= 1560 centroid x=0.3cm y=59.6cm z=-3.4cm
+  mask calf     n= 2003 centroid x=-0.1cm y=23.5cm z=-6.6cm
+  mask upperarm n= 1868 centroid x=-0.1cm y=123.8cm z=-3.5cm
+  mask forearm  n= 3469 centroid x=0.1cm y=102.3cm z=5.7cm
+base           cov=0.161 bbox=(49, 43, 305, 427) aspect=0.667 meanRGB=[0.552, 0.44, 0.355] centroid=[182.8, 214.9]
+base           cov=0.161 bbox=(49, 43, 305, 427) aspect=0.667 meanRGB=[0.552, 0.44, 0.355] centroid=[182.8, 214.9]
+abdomen+     changed= 8697 px  centroid=(176,200) relY=0.46 leftShare=0.54
+glute+       changed= 1095 px  centroid=(213,240) relY=0.54 leftShare=0.16
+thigh+       changed= 7134 px  centroid=(183,284) relY=0.65 leftShare=0.49
+arm_fat+     changed= 7838 px  centroid=(187,187) relY=0.43 leftShare=0.42
+abdomen-     changed= 3262 px  centroid=(175,194) relY=0.44 leftShare=0.60
+chest_muscle changed= 3015 px  centroid=(176,146) relY=0.33 leftShare=0.58
+arm_muscle   changed= 2227 px  centroid=(192,145) relY=0.33 leftShare=0.41
+leg_muscle   changed= 6393 px  centroid=(184,316) relY=0.72 leftShare=0.50
+{"base": {"label": "base", "coverage": 0.1610479797979798, "bbox": {"x0": 49, "x1": 305, "y0": 43, "y1": 427}, "aspect": 0.6666666666666666, "mean_rgb": [0.552, 0.44, 0.355], "centroid": [182.8, 214.9]}, "abdomen+": {"px": 8697, "relY": 0.456, "leftShare": 0.535}, "glute+": {"px": 1095, "relY": 0.544, "leftShare": 0.163}, "thigh+": {"px": 7134, "relY": 0.645, "leftShare": 0.491}, "arm_fat+": {"px": 7838, "relY": 0.426, "leftShare": 0.424}, "abdomen-": {"px": 3262, "relY": 0.44, "leftShare": 0.597}, "chest_muscle": {"px": 3015, "relY": 0.331, "leftShare": 0.578}, "arm_muscle": {"px": 2227, "relY": 0.33, "leftShare": 0.405}, "leg_muscle": {"px": 6393, "relY": 0.719, "leftShare": 0.497}}

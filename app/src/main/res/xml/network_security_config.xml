@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全策略：
+  - 默认只允许 HTTPS（更新清单与 APK 必须走 TLS）
+  - 仅对本机回环 / 模拟器宿主机放行明文，用于开发自测与内网分发
+  - 生产环境不要在这些域名下部署，也不要扩大放行范围
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

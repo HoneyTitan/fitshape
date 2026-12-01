@@ -1,0 +1,50 @@
+{
+  "id": "p09_senior",
+  "name": "退休健身·老吴",
+  "story": "68岁男，高血压+高血脂，想保持活动能力，关节不好。",
+  "profile": {
+    "gender": "MALE",
+    "age": 68,
+    "heightCm": 168.0,
+    "startWeightKg": 72.0,
+    "bodyFatPct": 26.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "LIGHT",
+    "experience": "BEGINNER",
+    "weeklyDays": 2,
+    "goal": "M_SLIM",
+    "focus": [
+      "FULL",
+      "NECK"
+    ],
+    "equipment": [
+      "MAT",
+      "BAND"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 20.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [
+      "高血压",
+      "高血脂"
+    ],
+    "tabooFoods": [
+      "肥肉",
+      "腌菜"
+    ],
+    "note": ""
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_two_conditions": "多病共存应都出现在推荐里",
+    "expect_joint_branch": "关节痛分支可用",
+    "expect_low_weekly": "每周2天应只排2天"
+  },
+  "meals": [
+    "肥肉"
+  ]
+}

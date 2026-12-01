@@ -1,0 +1,18 @@
+﻿screen texts: ['3D 身体模型', '3D Scan Store 网格 · 拖动旋转 · 滑杆调整部位', '手动调节', '0 = 很少 · 50 = 平均 · 100 = 很多', '腹部脂肪', '50', '上臂脂肪', '50', '大腿脂肪', '50']
+viewport box: (176, 1776, 0, 1440) slider: (308, 2036, 1300, 2190)
+BASE coverage=0.1456 bbox=(197, 0, 1173, 1599) aspect=0.610 meanRGB=[0.466 0.332 0.284]
+abdomen        max changed= 98947 px centroid=(708,838) relY=0.52
+abdomen        min changed= 18382 px centroid=(700,807) relY=0.50
+arm_fat        max changed= 62361 px centroid=(752,758) relY=0.47
+arm_fat        min: NO CHANGE
+thigh_fat      max changed= 77760 px centroid=(725,1142) relY=0.71
+thigh_fat      min changed= 33995 px centroid=(746,1126) relY=0.70
+glute          max changed= 12631 px centroid=(845,972) relY=0.61
+glute          min changed=   992 px centroid=(743,983) relY=0.61
+chest_muscle   max changed= 18860 px centroid=(719,636) relY=0.40
+chest_muscle   min changed= 19276 px centroid=(720,634) relY=0.40
+arm_muscle     max changed= 17031 px centroid=(764,634) relY=0.40
+arm_muscle     min changed= 16624 px centroid=(764,633) relY=0.40
+leg_muscle     max changed= 44118 px centroid=(745,1243) relY=0.78
+leg_muscle     min changed= 42553 px centroid=(744,1242) relY=0.78
+SUMMARY {'abdomen_max': 98947, 'abdomen_min': 18382, 'arm_fat_max': 62361, 'arm_fat_min': 0, 'thigh_fat_max': 77760, 'thigh_fat_min': 33995, 'glute_max': 12631, 'glute_min': 992, 'chest_muscle_max': 18860, 'chest_muscle_min': 19276, 'arm_muscle_max': 17031, 'arm_muscle_min': 16624, 'leg_muscle_max': 44118, 'leg_muscle_min': 42553}

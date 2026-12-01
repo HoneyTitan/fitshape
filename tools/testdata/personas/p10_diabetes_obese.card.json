@@ -1,0 +1,49 @@
+{
+  "id": "p10_diabetes_obese",
+  "name": "糖尿病减重·老马",
+  "story": "52岁男，BMI 32，糖尿病，久坐，想控糖减重。",
+  "profile": {
+    "gender": "MALE",
+    "age": 52,
+    "heightCm": 172.0,
+    "startWeightKg": 95.0,
+    "bodyFatPct": 33.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "SEDENTARY",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "M_SLIM",
+    "focus": [
+      "FULL",
+      "BELLY"
+    ],
+    "equipment": [
+      "MAT"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 22.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [
+      "糖尿病",
+      "高血脂"
+    ],
+    "tabooFoods": [
+      "含糖饮料",
+      "甜点"
+    ],
+    "note": ""
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_cut_gentle": "BMI 32 应判减脂但缺口不激进",
+    "expect_diabetes_avoid": "糖尿病忌含糖饮料",
+    "expect_sodium": "高钠需留意"
+  },
+  "meals": [
+    "奶茶"
+  ]
+}

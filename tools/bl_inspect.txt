@@ -1,0 +1,962 @@
+﻿FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+FBX version: 7300
+ERROR: too much data in this FBX layer, skipping excess!
+<<<JSON>>>
+{
+ "fbx": {
+  "female_Athletic": [
+   {
+    "name": "Stylised_Female_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Female_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0104,
+     0.0171,
+     0.0036
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "female_Heavy": [
+   {
+    "name": "Stylised_Female_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Female_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0108,
+     0.017,
+     0.0042
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "female_Skinny": [
+   {
+    "name": "Stylised_Female_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Female_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0105,
+     0.017,
+     0.0034
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "male_Athletic": [
+   {
+    "name": "Stylised_Male_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Male_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0121,
+     0.017,
+     0.0033
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "male_Heavy": [
+   {
+    "name": "Stylised_Male_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Male_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0122,
+     0.017,
+     0.005
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "male_Skinny": [
+   {
+    "name": "Stylised_Male_Body_Morphs",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Stylised_Male_Body_Morphs"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "dims": [
+     0.0119,
+     0.0167,
+     0.0031
+    ],
+    "bbox_world_min": null
+   }
+  ]
+ },
+ "blend": {
+  "male": [
+   {
+    "name": "Brows",
+    "verts": 1329,
+    "polys": 1330,
+    "loops": 5310,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [
+     "Col"
+    ],
+    "materials": [
+     "hair"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     10.142,
+     1.5332,
+     2.1217
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "EyeBalls",
+    "verts": 3332,
+    "polys": 3328,
+    "loops": 13312,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Realtime Eyeball Left"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.00004,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     8.5177,
+     3.3491,
+     3.4994
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "lashes",
+    "verts": 1172,
+    "polys": 1168,
+    "loops": 4672,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [
+     "Col"
+    ],
+    "materials": [
+     "hair"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     9.1968,
+     0.9248,
+     1.3879
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Lens",
+    "verts": 3332,
+    "polys": 3328,
+    "loops": 13312,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Lens Left"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     8.5306,
+     3.3621,
+     3.5129
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Morphable Body",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Material.001"
+    ],
+    "shape_keys": [
+     "Basis",
+     "Body_Skinny",
+     "Body_Heavy"
+    ],
+    "modifiers": [
+     "SUBSURF"
+    ],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     120.7101,
+     169.5926,
+     33.2701
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Teeth",
+    "verts": 9846,
+    "polys": 9744,
+    "loops": 38976,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Teeth1"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     7.7266,
+     3.7081,
+     6.1634
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Tongue",
+    "verts": 933,
+    "polys": 912,
+    "loops": 3648,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "tongue"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     3.8046,
+     1.7797,
+     5.7077
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "male_objects": [
+   "Brows:MESH",
+   "EyeBalls:MESH",
+   "Focus:EMPTY",
+   "Full Shot:CAMERA",
+   "lashes:MESH",
+   "Lens:MESH",
+   "Morphable Body:MESH",
+   "Rim:LIGHT",
+   "Rim 2:LIGHT",
+   "Teeth:MESH",
+   "Tongue:MESH"
+  ],
+  "male_collections": [
+   "Cameras",
+   "Lights"
+  ],
+  "male_images": [
+   [
+    "Body_Diffuse.tga",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "Body_Normal.tga",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "Body_Normal.tga.003",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "Body_Normal.tga.005",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "Body_Roughness.tga.001",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "Body_Specular.tga",
+    [
+     8192,
+     8192
+    ]
+   ],
+   [
+    "EyeBalls_Diffuse.tga.001",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Eyes_Normals.tga.001",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Eyes_parallax.tga.001",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Face_Albedo.jpg",
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    "Lens_Normal map.tga.001",
+    [
+     1024,
+     1024
+    ]
+   ],
+   [
+    "Office_Room_Ten24.hdr.001",
+    [
+     2500,
+     1250
+    ]
+   ],
+   [
+    "Scatter_Mask.tga",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Teeth_diffuse.tga.001",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Teeth_Normal.tga",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "Teeth_Normal.tga.001",
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    "Teeth_Roughness.tga",
+    [
+     1024,
+     1024
+    ]
+   ],
+   [
+    "tongue_Diffuse.tga",
+    [
+     2048,
+     2048
+    ]
+   ],
+   [
+    "tongue_Normal.tga",
+    [
+     2048,
+     2048
+    ]
+   ]
+  ],
+  "female": [
+   {
+    "name": "Brows",
+    "verts": 1152,
+    "polys": 1150,
+    "loops": 4596,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "hair"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     10.3683,
+     1.4865,
+     2.2063
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Eyeballs",
+    "verts": 3332,
+    "polys": 3328,
+    "loops": 13312,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Realtime Eyeball Left"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     8.5096,
+     2.826,
+     2.9536
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Lashes",
+    "verts": 296,
+    "polys": 292,
+    "loops": 1168,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "hair"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     9.1552,
+     1.1196,
+     1.6224
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Lens",
+    "verts": 3332,
+    "polys": 3328,
+    "loops": 13312,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Lens Left"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     8.5162,
+     2.8329,
+     2.9609
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Morphable Body",
+    "verts": 32078,
+    "polys": 32076,
+    "loops": 128304,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Material.001"
+    ],
+    "shape_keys": [
+     "Basis",
+     "Skinny",
+     "Heavy"
+    ],
+    "modifiers": [
+     "SUBSURF"
+    ],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     104.3401,
+     170.6499,
+     35.4561
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Teeth",
+    "verts": 9846,
+    "polys": 9744,
+    "loops": 38976,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "Teeth1"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     7.0086,
+     3.6098,
+     5.9604
+    ],
+    "bbox_world_min": null
+   },
+   {
+    "name": "Tongue",
+    "verts": 933,
+    "polys": 912,
+    "loops": 3648,
+    "uv": [
+     "DiffuseUV"
+    ],
+    "color_attrs": [],
+    "materials": [
+     "tongue"
+    ],
+    "shape_keys": [],
+    "modifiers": [],
+    "parent": null,
+    "loc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     1.5708,
+     -0.0,
+     0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "dims": [
+     3.624,
+     1.5004,
+     6.0916
+    ],
+    "bbox_world_min": null
+   }
+  ],
+  "female_objects": [
+   "Brows:MESH",
+   "Eyeballs:MESH",
+   "Focus:EMPTY",
+   "Full Shot:CAMERA",
+   "Lashes:MESH",
+   "Lens:MESH",
+   "Morphable Body:MESH",
+   "Rim:LIGHT",
+   "Rim 2:LIGHT",
+   "Teeth:MESH",
+   "Tongue:MESH"
+  ]
+ }
+}
+<<<END>>>
+Blender 4.2.9 LTS (hash a10f621e649a built 2025-04-15 03:32:43)
+Read blend: "F:\DevTools\downloads\morphable\Morphable Male + Female - Stylised Base Mesh\3D Scan Store - Morphable Stylised Male\Blender\Blender_Scene.blend"
+Read blend: "F:\DevTools\downloads\morphable\Morphable Male + Female - Stylised Base Mesh\3D Scan Store - Morphable Stylised Female\Blender\Blender_Scene.blend"
+
+Blender quit

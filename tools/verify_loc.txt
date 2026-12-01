@@ -1,0 +1,12 @@
+﻿screen texts: ['3D 身体模型', '3D Scan Store 网格 · 拖动旋转 · 滑杆调整部位', '手动调节', '0 = 很少 · 50 = 平均 · 100 = 很多', '脂肪 / 肌肉透视', '半透明皮肤 + 按体脂内缩出的肌肉层（估算示意，非医学影像）', '腹部脂肪', '50', '上臂脂肪', '50']
+viewport box: (176, 1964, 0, 1440) slider: (308, 2224, 1300, 2378)
+BASE coverage=0.1654 bbox=(3, 0, 1436, 1787) aspect=0.802 meanRGB=[0.574 0.466 0.427]
+abdomen        max changed= 54322 px centroid=(708,824) relY=0.46
+abdomen        min: NO CHANGE
+thigh_fat      max changed= 50569 px centroid=(723,1128) relY=0.63
+thigh_fat      min: NO CHANGE
+chest_muscle   max changed= 10582 px centroid=(725,631) relY=0.35
+chest_muscle   min changed=  9832 px centroid=(726,631) relY=0.35
+arm_fat        max changed= 29372 px centroid=(748,735) relY=0.41
+arm_fat        min: NO CHANGE
+SUMMARY {'abdomen_max': 54322, 'abdomen_min': 0, 'thigh_fat_max': 50569, 'thigh_fat_min': 0, 'chest_muscle_max': 10582, 'chest_muscle_min': 9832, 'arm_fat_max': 29372, 'arm_fat_min': 0}

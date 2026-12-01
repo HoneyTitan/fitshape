@@ -1,0 +1,2061 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "bb_back_squat",
+   "name": "杠铃深蹲",
+   "nameEn": "Barbell Back Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "hamstrings"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 2,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "脚与肩同宽，脚尖外展约15度，重心压在全脚掌",
+    "下蹲至大腿接近平行地面，膝盖始终指向脚尖方向"
+   ],
+   "homeAlt": "bodyweight_squat"
+  },
+  {
+   "id": "goblet_squat",
+   "name": "哑铃高脚杯深蹲",
+   "nameEn": "Dumbbell Goblet Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "双手捧住哑铃一端贴住胸口，手肘自然下压",
+    "下蹲时保持胸口抬起，臀部向后坐到能控制的最低点"
+   ],
+   "homeAlt": "bodyweight_squat"
+  },
+  {
+   "id": "bodyweight_squat",
+   "name": "徒手深蹲",
+   "nameEn": "Bodyweight Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "双臂前平举保持平衡，脚跟不离地",
+    "用3秒缓慢下蹲、1秒起身，全程膝盖不内扣"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "box_squat",
+   "name": "箱式深蹲",
+   "nameEn": "Box Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "barbell",
+    "box"
+   ],
+   "difficulty": 3,
+   "met": 5.5,
+   "unilateral": false,
+   "cues": [
+    "臀部向后坐，轻触箱子后停顿1秒再起身",
+    "起身时先把重心压到中足，避免腰背先发力"
+   ],
+   "homeAlt": "bodyweight_squat"
+  },
+  {
+   "id": "wall_sit",
+   "name": "靠墙静蹲",
+   "nameEn": "Wall Sit",
+   "pattern": "squat",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "背贴墙下滑至大腿平行地面，膝盖正对脚尖",
+    "收紧腹部、均匀呼吸，保持30至60秒不塌腰"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "jump_squat",
+   "name": "深蹲跳",
+   "nameEn": "Jump Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 8.0,
+   "unilateral": false,
+   "cues": [
+    "下蹲到半蹲位后快速蹬地起跳，落地时屈髋屈膝缓冲",
+    "每组8至12次，落地要轻，关节不要锁死"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "pistol_squat",
+   "name": "单腿手枪深蹲",
+   "nameEn": "Pistol Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "hamstrings"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 3,
+   "met": 5.0,
+   "unilateral": true,
+   "cues": [
+    "单腿站立，另一条腿前伸，臀部向后下坐到最低点",
+    "非支撑腿始终离地，起身时用支撑腿全脚掌压地"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "band_squat",
+   "name": "弹力带深蹲",
+   "nameEn": "Band Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "弹力带踩在脚下、绕过肩后，双手在肩前固定",
+    "起身时主动顶髋，顶端收紧臀部1秒"
+   ],
+   "homeAlt": "bodyweight_squat"
+  },
+  {
+   "id": "kettlebell_goblet_squat",
+   "name": "壶铃高脚杯深蹲",
+   "nameEn": "Kettlebell Goblet Squat",
+   "pattern": "squat",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "hamstrings"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "壶铃把手朝上抱在胸前，肘部收在身体两侧",
+    "下蹲时手肘轻擦大腿内侧，站起时呼气收紧核心"
+   ],
+   "homeAlt": "bodyweight_squat"
+  },
+  {
+   "id": "conventional_deadlift",
+   "name": "传统硬拉",
+   "nameEn": "Conventional Deadlift",
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "back",
+    "core",
+    "forearms"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 3,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "杠铃贴近小腿，屈髋屈膝同时抓杠，背部保持中立",
+    "起杠时用腿蹬地、髋膝同步伸展，杠铃贴腿上行"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "romanian_deadlift",
+   "name": "罗马尼亚硬拉",
+   "nameEn": "Romanian Deadlift",
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "back",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 2,
+   "met": 5.5,
+   "unilateral": false,
+   "cues": [
+    "膝盖微屈固定，臀部向后推使杠铃沿大腿下滑",
+    "感到大腿后侧拉紧即停，用臀部发力站直"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "kettlebell_swing",
+   "name": "壶铃摆荡",
+   "nameEn": "Kettlebell Swing",
+   "pattern": "hinge",
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "back"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": 2,
+   "met": 9.0,
+   "unilateral": false,
+   "cues": [
+    "壶铃摆到两腿之间时屈髋后坐，背不要圆",
+    "用臀部快速顶髋把壶铃送到胸口高度，手臂只做悬挂"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "single_leg_rdl",
+   "name": "单腿罗马尼亚硬拉",
+   "nameEn": "Single-Leg Romanian Deadlift",
+   "pattern": "hinge",
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": true,
+   "cues": [
+    "单腿站立，后腿伸直向后延伸，躯干随之俯下",
+    "骨盆保持水平不翻转，起身时用支撑腿臀肌收髋"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "glute_bridge",
+   "name": "臀桥",
+   "nameEn": "Glute Bridge",
+   "pattern": "hinge",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "脚跟离臀约一掌，脚尖朝前，先收紧腹部",
+    "顶髋到肩髋膝成一条线，顶端夹紧臀部2秒再落下"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "hip_thrust",
+   "name": "杠铃臀推",
+   "nameEn": "Barbell Hip Thrust",
+   "pattern": "hinge",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "上背靠在长凳边缘，杠铃垫垫子压在髋部",
+    "下巴微收、肋骨下沉，顶到髋部与膝同高即可"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "walking_lunge",
+   "name": "行走箭步蹲",
+   "nameEn": "Walking Lunge",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 4.5,
+   "unilateral": true,
+   "cues": [
+    "向前迈一大步，下蹲到后膝接近地面",
+    "前脚全脚掌发力站起，直接换另一条腿向前迈"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "保加利亚分腿蹲",
+   "nameEn": "Bulgarian Split Squat",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": 3,
+   "met": 5.0,
+   "unilateral": true,
+   "cues": [
+    "后脚脚背搭在长凳上，前脚向前一大步站稳",
+    "身体垂直下沉，前膝不内扣，起身不借后腿蹬地"
+   ],
+   "homeAlt": "reverse_lunge"
+  },
+  {
+   "id": "reverse_lunge",
+   "name": "后撤箭步蹲",
+   "nameEn": "Reverse Lunge",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": true,
+   "cues": [
+    "一条腿向后撤一大步，前脚掌先落地",
+    "下沉到前腿大腿接近平行，再以前脚发力站起"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "lateral_lunge",
+   "name": "侧向箭步蹲",
+   "nameEn": "Lateral Lunge",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 4.5,
+   "unilateral": true,
+   "cues": [
+    "一条腿向侧面跨出，脚尖朝前，臀部向后坐",
+    "支撑腿伸直，起身时用侧跨腿发力把身体推回中间"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "db_step_up",
+   "name": "哑铃登台阶",
+   "nameEn": "Dumbbell Step-Up",
+   "pattern": "lunge",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ],
+   "equipment": [
+    "dumbbell",
+    "box"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": true,
+   "cues": [
+    "一只脚整只踩上台面，膝盖对准脚尖",
+    "用踩台那条腿发力站直，不要用后腿蹬地借力"
+   ],
+   "homeAlt": "walking_lunge"
+  },
+  {
+   "id": "bench_press",
+   "name": "杠铃卧推",
+   "nameEn": "Barbell Bench Press",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "difficulty": 2,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "肩胛骨后收下沉，握距略宽于肩，杠铃落在乳头连线",
+    "下放到轻触胸部，推起时保持手腕在肘部正上方"
+   ],
+   "homeAlt": "push_up"
+  },
+  {
+   "id": "db_bench_press",
+   "name": "哑铃平板卧推",
+   "nameEn": "Dumbbell Bench Press",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": 2,
+   "met": 5.5,
+   "unilateral": false,
+   "cues": [
+    "双哑铃对齐在胸口上方，肘部约45度夹角",
+    "下放到胸侧有拉伸感，推起时不要互相撞击"
+   ],
+   "homeAlt": "push_up"
+  },
+  {
+   "id": "incline_db_press",
+   "name": "上斜哑铃卧推",
+   "nameEn": "Incline Dumbbell Press",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": 2,
+   "met": 5.5,
+   "unilateral": false,
+   "cues": [
+    "靠背调到30至45度，肩胛后收贴紧靠背",
+    "哑铃沿弧线推到肩上方，顶端不锁死肘关节"
+   ],
+   "homeAlt": "push_up"
+  },
+  {
+   "id": "push_up",
+   "name": "标准俯卧撑",
+   "nameEn": "Push-Up",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "双手略宽于肩，身体从头到脚跟成一条直线",
+    "下放到胸口离地一拳，肘部向后45度而非外展90度"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "knee_push_up",
+   "name": "跪姿俯卧撑",
+   "nameEn": "Knee Push-Up",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": [
+    "bodyweight",
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "膝盖着地，小腿抬起交叉，臀部不撅起",
+    "胸口下放到接近地面，推起时肩胛骨自然前伸"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "diamond_push_up",
+   "name": "钻石俯卧撑",
+   "nameEn": "Diamond Push-Up",
+   "pattern": "horizontal_push",
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 4.5,
+   "unilateral": false,
+   "cues": [
+    "双手拇指食指相触成菱形，放在胸口正下方",
+    "肘部贴近身体下放，避免耸肩塌腰"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "decline_push_up",
+   "name": "下斜俯卧撑",
+   "nameEn": "Decline Push-Up",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight",
+    "box"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "双脚搭在箱子或台阶上，身体保持一条直线",
+    "下放时控制速度，头部不要先探向地面"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "cable_fly",
+   "name": "绳索夹胸",
+   "nameEn": "Cable Chest Fly",
+   "pattern": "horizontal_push",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": 2,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "滑轮略高于肩，手臂微屈固定角度",
+    "用胸肌把双手合到胸前，回来时控制到有拉伸感"
+   ],
+   "homeAlt": "push_up"
+  },
+  {
+   "id": "overhead_press",
+   "name": "站姿杠铃推举",
+   "nameEn": "Standing Barbell Overhead Press",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 2,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "握距略宽于肩，杠铃从锁骨位置垂直上推",
+    "收紧臀部与腹部，头略后让杠铃走直线过顶"
+   ],
+   "homeAlt": "pike_push_up"
+  },
+  {
+   "id": "db_shoulder_press",
+   "name": "哑铃肩上推举",
+   "nameEn": "Dumbbell Shoulder Press",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "坐姿或站姿，哑铃在耳朵两侧，掌心朝前",
+    "向上推到手臂接近伸直，下放到肘部略低于肩"
+   ],
+   "homeAlt": "pike_push_up"
+  },
+  {
+   "id": "arnold_press",
+   "name": "阿诺德推举",
+   "nameEn": "Arnold Press",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 3,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "起始掌心朝自己，推起过程中旋转到掌心朝前",
+    "下放时反向旋转回到起点，全程控制不甩动"
+   ],
+   "homeAlt": "pike_push_up"
+  },
+  {
+   "id": "pike_push_up",
+   "name": "派克俯卧撑",
+   "nameEn": "Pike Push-Up",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "臀部高高顶起成倒V形，双手略宽于肩",
+    "屈肘让头顶接近地面，再用肩部发力推起"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "handstand_push_up",
+   "name": "靠墙倒立俯卧撑",
+   "nameEn": "Handstand Push-Up",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 3,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "面墙或背墙倒立，双手与肩同宽撑地",
+    "下放到头部接近地面，推起时保持核心收紧不塌腰"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "kettlebell_clean_press",
+   "name": "壶铃高翻推举",
+   "nameEn": "Kettlebell Clean and Press",
+   "pattern": "vertical_push",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "glutes",
+    "triceps"
+   ],
+   "equipment": [
+    "kettlebell"
+   ],
+   "difficulty": 3,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "壶铃从两腿间摆起，用髋部力量翻到肩前架住",
+    "架稳后垂直上推过头，下放时贴身体回到架位"
+   ],
+   "homeAlt": "pike_push_up"
+  },
+  {
+   "id": "barbell_row",
+   "name": "杠铃俯身划船",
+   "nameEn": "Barbell Bent-Over Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 2,
+   "met": 5.5,
+   "unilateral": false,
+   "cues": [
+    "屈髋俯身约45度，背部平直，杠铃垂在膝下",
+    "拉到肚脐附近，肘部贴近身体，肩胛骨向后夹紧"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "db_one_arm_row",
+   "name": "单臂哑铃划船",
+   "nameEn": "One-Arm Dumbbell Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "lats",
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "difficulty": 1,
+   "met": 4.5,
+   "unilateral": true,
+   "cues": [
+    "一手一膝撑在长凳上，背部与地面接近平行",
+    "把哑铃拉到髋侧，肘部沿身体向后，不要转动躯干"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "seated_cable_row",
+   "name": "坐姿绳索划船",
+   "nameEn": "Seated Cable Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": 1,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "胸口挺起，膝盖微屈，先收紧肩胛再拉手",
+    "把手拉到腹部，回放时让肩胛骨自然前伸但不驼背"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "inverted_row",
+   "name": "反向划船",
+   "nameEn": "Inverted Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "身体在单杠下方，脚跟着地，身体保持一条直线",
+    "把胸口拉到接近杠，肩胛骨先收紧再发力"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "band_row",
+   "name": "弹力带坐姿划船",
+   "nameEn": "Band Seated Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "弹力带绕过脚掌或固定点，双手握住两端",
+    "肘部贴身向后拉，肩胛骨夹紧后缓慢回放"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "table_inverted_row",
+   "name": "桌下反向划船",
+   "nameEn": "Table Inverted Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back",
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "仰卧在稳固桌子下方，双手抓住桌沿，身体从头到脚跟保持一条直线",
+    "先收肩胛再屈臂，把胸口拉向桌沿，下放时控制到手臂伸直"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "towel_isometric_row",
+   "name": "毛巾等长划船",
+   "nameEn": "Towel Isometric Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "双手握住毛巾两端，肘部贴紧身体两侧，先把肩胛骨向后夹紧",
+    "保持拉紧对抗5至10秒，全程正常呼吸，不要耸肩"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "prone_y_raise",
+   "name": "俯卧Y字举",
+   "nameEn": "Prone Y Raise",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "bodyweight",
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "俯卧额头轻触地面，手臂前伸成Y形、拇指朝上",
+    "用下斜方肌把手臂抬离地面2至3厘米，顶端停1秒再缓慢放下"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "prone_w_row",
+   "name": "俯卧W字夹背",
+   "nameEn": "Prone W Row",
+   "pattern": "horizontal_pull",
+   "primary": [
+    "back"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "bodyweight",
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "俯卧屈肘成W形，肘部贴在身体两侧、掌心朝下",
+    "肩胛骨向脊柱中间夹紧，同时把手肘抬离地面，顶端停2秒"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "pull_up",
+   "name": "引体向上",
+   "nameEn": "Pull-Up",
+   "pattern": "vertical_pull",
+   "primary": [
+    "lats",
+    "back"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": 3,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "正握略宽于肩，起始先沉肩再屈臂上拉",
+    "拉到下巴过杠，下放时控制到手臂接近伸直"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "chin_up",
+   "name": "反手引体向上",
+   "nameEn": "Chin-Up",
+   "pattern": "vertical_pull",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "back",
+    "core"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": 2,
+   "met": 6.0,
+   "unilateral": false,
+   "cues": [
+    "反手握杠与肩同宽，核心收紧避免摆荡",
+    "用背部和二头一起发力，胸口尽量靠近杠"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "高位下拉",
+   "nameEn": "Lat Pulldown",
+   "pattern": "vertical_pull",
+   "primary": [
+    "lats",
+    "back"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": 1,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "坐稳后略后仰10度，胸口抬起",
+    "把横杆拉到锁骨位置，肘部向下向后，不要用手臂硬拽"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "straight_arm_pulldown",
+   "name": "直臂下压",
+   "nameEn": "Straight-Arm Pulldown",
+   "pattern": "vertical_pull",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "core",
+    "triceps"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": 1,
+   "met": 4.5,
+   "unilateral": false,
+   "cues": [
+    "手臂基本伸直固定，身体略前倾",
+    "用背阔肌把杆从头顶压到大腿前，顶端感受背部拉伸"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "door_towel_pulldown",
+   "name": "门框毛巾下拉",
+   "nameEn": "Doorway Towel Pulldown",
+   "pattern": "vertical_pull",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "毛巾挂在稳固门框上沿，双手抓住两端，双脚后退使身体后倾",
+    "肘部向身体两侧下压带动身体微微上移，保持等长发力5至8秒"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "plank",
+   "name": "平板支撑",
+   "nameEn": "Plank",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "肘部在肩正下方，臀部夹紧、肋骨下沉",
+    "从头顶到脚跟保持一条直线，坚持30至60秒"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "side_plank",
+   "name": "侧平板支撑",
+   "nameEn": "Side Plank",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 3.5,
+   "unilateral": true,
+   "cues": [
+    "肘部在肩正下方，髋部向上顶起",
+    "身体侧面成一条直线，每侧20至40秒"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "crunch",
+   "name": "卷腹",
+   "nameEn": "Crunch",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "仰卧屈膝，下背贴地，双手轻放耳侧",
+    "用腹部把肩胛骨卷离地面，呼气收紧后缓慢落下"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "hanging_leg_raise",
+   "name": "悬垂举腿",
+   "nameEn": "Hanging Leg Raise",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "forearms",
+    "lats"
+   ],
+   "equipment": [
+    "pullup_bar"
+   ],
+   "difficulty": 3,
+   "met": 5.0,
+   "unilateral": false,
+   "cues": [
+    "悬垂时先沉肩，避免身体前后摆荡",
+    "用腹部把腿抬到与地面平行或更高，下放时不甩腿"
+   ],
+   "homeAlt": "dead_bug"
+  },
+  {
+   "id": "dead_bug",
+   "name": "死虫式",
+   "nameEn": "Dead Bug",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.0,
+   "unilateral": false,
+   "cues": [
+    "仰卧，双臂朝上、髋膝各屈90度，下背压地",
+    "对侧手脚缓慢伸展，腰不离地后再收回"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "russian_twist",
+   "name": "俄罗斯转体",
+   "nameEn": "Russian Twist",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "坐姿上身后倾约45度，双脚可离地",
+    "双手在身体两侧交替触地，靠腰腹转动而不是甩手臂"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "mountain_climber",
+   "name": "登山跑",
+   "nameEn": "Mountain Climber",
+   "pattern": "core",
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "cardio",
+    "shoulders"
+   ],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 8.0,
+   "unilateral": false,
+   "cues": [
+    "高位平板姿势，肩在手腕正上方",
+    "交替把膝盖快速提向胸口，臀部保持不上下跳动"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "barbell_curl",
+   "name": "杠铃弯举",
+   "nameEn": "Barbell Curl",
+   "pattern": "isolation_arms",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "肘部贴住身体两侧，握距与肩同宽",
+    "只让前臂旋转上举，下放用3秒控制到手臂伸直"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "db_curl",
+   "name": "哑铃弯举",
+   "nameEn": "Dumbbell Curl",
+   "pattern": "isolation_arms",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "上举时手掌逐渐转向朝上，肘部不前移",
+    "顶端挤压二头1秒，下放到底不完全放松"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "hammer_curl",
+   "name": "锤式弯举",
+   "nameEn": "Hammer Curl",
+   "pattern": "isolation_arms",
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "掌心相对握哑铃，肘部固定在体侧",
+    "像握锤子一样竖直上举，避免耸肩借力"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "triceps_pushdown",
+   "name": "绳索三头下压",
+   "nameEn": "Cable Triceps Pushdown",
+   "pattern": "isolation_arms",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "equipment": [
+    "cable"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "肘部夹紧体侧，上身略前倾",
+    "把绳向下压到手臂伸直，底端把绳向两侧拉开"
+   ],
+   "homeAlt": "diamond_push_up"
+  },
+  {
+   "id": "bench_dip",
+   "name": "凳上臂屈伸",
+   "nameEn": "Bench Dip",
+   "pattern": "isolation_arms",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": [
+    "bench",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "双手撑在凳边，指尖朝前，臀部贴近凳沿",
+    "屈肘下放到上臂接近平行地面，靠三头推起"
+   ],
+   "homeAlt": "diamond_push_up"
+  },
+  {
+   "id": "band_curl",
+   "name": "弹力带弯举",
+   "nameEn": "Band Curl",
+   "pattern": "isolation_arms",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "双脚踩住弹力带，肘部固定在身体两侧",
+    "缓慢弯举到顶端停1秒，回放时对抗弹力不甩回"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "towel_biceps_isometric",
+   "name": "毛巾二头等长弯举",
+   "nameEn": "Towel Biceps Isometric",
+   "pattern": "isolation_arms",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "脚踩毛巾一端，双手握住另一端，肘部夹紧贴住体侧",
+    "用二头发力向上对抗5至8秒，毛巾全程绷紧，身体不要后仰借力"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "lateral_raise",
+   "name": "哑铃侧平举",
+   "nameEn": "Dumbbell Lateral Raise",
+   "pattern": "isolation_shoulders",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "肘部微屈，用肩部把哑铃向两侧抬起",
+    "抬到与肩同高即可，小指略高于拇指，不要耸肩"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "front_raise",
+   "name": "哑铃前平举",
+   "nameEn": "Dumbbell Front Raise",
+   "pattern": "isolation_shoulders",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "哑铃放在大腿前，掌心朝下",
+    "向前抬到肩高，控制下放，躯干不后仰借力"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "reverse_fly",
+   "name": "俯身反向飞鸟",
+   "nameEn": "Bent-Over Reverse Fly",
+   "pattern": "isolation_shoulders",
+   "primary": [
+    "shoulders",
+    "back"
+   ],
+   "secondary": [],
+   "equipment": [
+    "dumbbell"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "屈髋俯身，背部平直，哑铃垂在胸口下方",
+    "肘部微屈向两侧打开，肩胛骨后缩后缓慢回落"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "band_lateral_raise",
+   "name": "弹力带侧平举",
+   "nameEn": "Band Lateral Raise",
+   "pattern": "isolation_shoulders",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "双脚踩住弹力带，手握两端放在体侧",
+    "用肩部向侧上方拉开，到肩高停顿再控制回放"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "wall_angel",
+   "name": "墙壁天使",
+   "nameEn": "Wall Angel",
+   "pattern": "isolation_shoulders",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "back"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "后脑、上背和臀部贴墙，手臂贴墙屈肘成W形",
+    "手背沿墙面缓慢向上滑再回位，腰部不离墙、肩膀不耸起"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "leg_extension",
+   "name": "坐姿腿屈伸",
+   "nameEn": "Leg Extension",
+   "pattern": "isolation_legs",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "靠背贴紧，膝关节对准器械转轴",
+    "伸直到大腿前侧收紧1秒，下放不砸重量"
+   ],
+   "homeAlt": "wall_sit"
+  },
+  {
+   "id": "leg_curl",
+   "name": "俯卧腿弯举",
+   "nameEn": "Leg Curl",
+   "pattern": "isolation_legs",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "髋部贴紧垫子，脚踝勾住滚垫",
+    "用大腿后侧把重量卷向臀部，回放控制3秒"
+   ],
+   "homeAlt": "glute_bridge"
+  },
+  {
+   "id": "standing_calf_raise",
+   "name": "站姿提踵",
+   "nameEn": "Standing Calf Raise",
+   "pattern": "isolation_legs",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "前脚掌踩在台阶边缘，脚跟悬空下沉",
+    "提到最高点停1秒，再缓慢下放到小腿有拉伸感"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "seated_calf_raise",
+   "name": "坐姿提踵",
+   "nameEn": "Seated Calf Raise",
+   "pattern": "isolation_legs",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": false,
+   "cues": [
+    "膝盖压在垫下，前脚掌踩踏板",
+    "全幅度提踵，顶端收紧，底端充分下沉"
+   ],
+   "homeAlt": "standing_calf_raise"
+  },
+  {
+   "id": "glute_kickback",
+   "name": "弹力带后踢腿",
+   "nameEn": "Band Glute Kickback",
+   "pattern": "isolation_legs",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "equipment": [
+    "band"
+   ],
+   "difficulty": 1,
+   "met": 3.5,
+   "unilateral": true,
+   "cues": [
+    "弹力带套在脚踝，身体略前倾扶稳",
+    "用臀部把腿向后上方踢出，腰不塌、膝盖不弯"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "brisk_walk",
+   "name": "快走",
+   "nameEn": "Brisk Walking",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "equipment": [
+    "none"
+   ],
+   "difficulty": 1,
+   "met": 4.0,
+   "unilateral": false,
+   "cues": [
+    "步频加快到略微喘气但仍能说话的程度",
+    "手臂自然摆动，脚跟到脚尖滚动落地"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "jogging",
+   "name": "慢跑",
+   "nameEn": "Jogging",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "equipment": [
+    "none"
+   ],
+   "difficulty": 1,
+   "met": 7.0,
+   "unilateral": false,
+   "cues": [
+    "保持能边跑边说话的配速，步幅不要过大",
+    "落地时用中足，身体略前倾，肩膀放松"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "treadmill_run",
+   "name": "跑步机跑步",
+   "nameEn": "Treadmill Running",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "equipment": [
+    "treadmill"
+   ],
+   "difficulty": 2,
+   "met": 8.0,
+   "unilateral": false,
+   "cues": [
+    "坡度设为1%模拟户外，先快走3分钟热身",
+    "不要扶扶手，步频维持在每分钟170步左右"
+   ],
+   "homeAlt": "jogging"
+  },
+  {
+   "id": "jump_rope",
+   "name": "跳绳",
+   "nameEn": "Jump Rope",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "calves",
+    "shoulders"
+   ],
+   "equipment": [
+    "jump_rope"
+   ],
+   "difficulty": 2,
+   "met": 11.0,
+   "unilateral": false,
+   "cues": [
+    "手腕摇绳而非整条手臂，跳起高度2至3厘米",
+    "前脚掌落地、膝盖微屈，保持均匀节奏"
+   ],
+   "homeAlt": "jumping_jack"
+  },
+  {
+   "id": "stationary_bike",
+   "name": "动感单车",
+   "nameEn": "Stationary Bike",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "equipment": [
+    "bike"
+   ],
+   "difficulty": 1,
+   "met": 6.5,
+   "unilateral": false,
+   "cues": [
+    "坐垫高度调到踩到底时膝盖微屈",
+    "保持踏频每分钟80至90转，上身不左右晃"
+   ],
+   "homeAlt": "brisk_walk"
+  },
+  {
+   "id": "rowing_machine",
+   "name": "划船机",
+   "nameEn": "Rowing Machine",
+   "pattern": "cardio",
+   "primary": [
+    "cardio",
+    "back"
+   ],
+   "secondary": [
+    "quads",
+    "core"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "difficulty": 2,
+   "met": 7.0,
+   "unilateral": false,
+   "cues": [
+    "顺序是腿蹬、身体后倒、手臂拉，回程反过来",
+    "发力时背部保持中立，不要耸肩或用腰猛拽"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "burpee",
+   "name": "波比跳",
+   "nameEn": "Burpee",
+   "pattern": "cardio",
+   "primary": [
+    "full_body"
+   ],
+   "secondary": [
+    "cardio",
+    "chest",
+    "quads"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 8.0,
+   "unilateral": false,
+   "cues": [
+    "下蹲撑地、跳成平板、收腿站起跳一下为一组",
+    "落地缓冲，全程收紧核心，累时降低跳跃高度"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "jumping_jack",
+   "name": "开合跳",
+   "nameEn": "Jumping Jack",
+   "pattern": "cardio",
+   "primary": [
+    "cardio"
+   ],
+   "secondary": [
+    "shoulders",
+    "calves"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 8.0,
+   "unilateral": false,
+   "cues": [
+    "跳开时双脚略宽于肩、双手过头相触",
+    "前脚掌着地缓冲，保持均匀呼吸和节奏"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "box_jump",
+   "name": "跳箱",
+   "nameEn": "Box Jump",
+   "pattern": "cardio",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "core"
+   ],
+   "equipment": [
+    "box",
+    "bodyweight"
+   ],
+   "difficulty": 2,
+   "met": 8.5,
+   "unilateral": false,
+   "cues": [
+    "双脚与肩同宽，摆臂下蹲后跳上箱子",
+    "整只脚掌落台面，落地屈膝缓冲，再走下箱子"
+   ],
+   "homeAlt": "jump_squat"
+  },
+  {
+   "id": "cat_cow",
+   "name": "猫牛式",
+   "nameEn": "Cat-Cow",
+   "pattern": "mobility",
+   "primary": [
+    "back",
+    "core"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat",
+    "bodyweight"
+   ],
+   "difficulty": 1,
+   "met": 2.5,
+   "unilateral": false,
+   "cues": [
+    "四点跪姿，吸气塌腰抬头、呼气拱背低头",
+    "每个方向停留2秒，跟随呼吸缓慢重复8至10次"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "name": "髋屈肌拉伸",
+   "nameEn": "Hip Flexor Stretch",
+   "pattern": "mobility",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 2.5,
+   "unilateral": true,
+   "cues": [
+    "单膝跪地，另一脚在前踩稳，收紧臀部",
+    "骨盆后倾、身体微前移，感受后腿髋前侧拉伸30秒"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "thoracic_rotation",
+   "name": "胸椎旋转",
+   "nameEn": "Thoracic Rotation",
+   "pattern": "mobility",
+   "primary": [
+    "back",
+    "shoulders"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 2.5,
+   "unilateral": true,
+   "cues": [
+    "侧卧屈髋屈膝，双臂前平举叠放",
+    "上方手臂沿弧线转向身后，跟着视线走，每侧8次"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "hamstring_stretch",
+   "name": "坐姿腘绳肌拉伸",
+   "nameEn": "Seated Hamstring Stretch",
+   "pattern": "mobility",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 2.3,
+   "unilateral": false,
+   "cues": [
+    "坐姿一腿伸直、一腿屈膝，背部挺直",
+    "从髋部向前折叠而不是弓背，保持30秒不弹震"
+   ],
+   "homeAlt": null
+  },
+  {
+   "id": "childs_pose",
+   "name": "婴儿式",
+   "nameEn": "Child's Pose",
+   "pattern": "mobility",
+   "primary": [
+    "back",
+    "glutes"
+   ],
+   "secondary": [],
+   "equipment": [
+    "mat"
+   ],
+   "difficulty": 1,
+   "met": 2.0,
+   "unilateral": false,
+   "cues": [
+    "跪坐后臀部坐向脚跟，双臂向前伸展",
+    "额头贴地，深呼吸让背部放松，保持30至60秒"
+   ],
+   "homeAlt": null
+  }
+ ]
+}

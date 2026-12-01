@@ -1,0 +1,7 @@
+﻿values: ['50', '50', '50', '50', '50', '50']
+xray state: False (1188, 2032, 1370, 2200)
+skin       bodyPx=335493 meanRGB=[0.467 0.33  0.281] darkRed=0.168
+xray now: True
+xray       bodyPx=335493 meanRGB=[0.455 0.277 0.245] darkRed=0.398
+changed px: 325860
+saved C:\Users\Administrator\Documents\deepseek-harness\default-workspace\fitness-app\docs\screenshots\15-xray-muscle.png

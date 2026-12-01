@@ -1,0 +1,46 @@
+{
+  "id": "p07_vegetarian",
+  "name": "素食上班族·阿静",
+  "story": "29岁女，素食，体脂24%，想塑形但担心蛋白不够。",
+  "profile": {
+    "gender": "FEMALE",
+    "age": 29,
+    "heightCm": 165.0,
+    "startWeightKg": 58.0,
+    "bodyFatPct": 24.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "LIGHT",
+    "experience": "INTERMEDIATE",
+    "weeklyDays": 4,
+    "goal": "F_TONED",
+    "focus": [
+      "WAIST",
+      "GLUTES"
+    ],
+    "equipment": [
+      "DUMBBELL",
+      "BAND"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 20.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [],
+    "tabooFoods": [
+      "肉类",
+      "鱼"
+    ],
+    "note": "素食"
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_plan_nonempty": "素食不影响计划生成",
+    "expect_taboo_has_meat": "忌口含肉类/鱼类"
+  },
+  "meals": [
+    "豆腐"
+  ]
+}

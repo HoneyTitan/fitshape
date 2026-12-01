@@ -1,0 +1,7 @@
+﻿no xray toggle confirmed
+neutral values: ['50', '50', '50', '50', '50', '50', '50']
+saved 13-3d-body
+fat values: ['97', '50', '50', '50', '87', '50', '50']
+saved 13-3d-body-fat
+saved 14-segment-report
+report on screen: True

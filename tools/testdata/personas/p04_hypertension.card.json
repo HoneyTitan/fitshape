@@ -1,0 +1,48 @@
+{
+  "id": "p04_hypertension",
+  "name": "高血压阿姨·王姨",
+  "story": "58岁女，体脂32%，高血压，膝盖不好，想瘦腿但怕伤关节。",
+  "profile": {
+    "gender": "FEMALE",
+    "age": 58,
+    "heightCm": 158.0,
+    "startWeightKg": 78.0,
+    "bodyFatPct": 32.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "SEDENTARY",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "F_SLIM",
+    "focus": [
+      "LEGS",
+      "CALVES"
+    ],
+    "equipment": [
+      "MAT"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 22.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [
+      "高血压"
+    ],
+    "tabooFoods": [
+      "咸菜",
+      "腊肉"
+    ],
+    "note": ""
+  },
+  "workouts": [],
+  "checkpoints": {
+    "expect_sodium_warn": "高钠食物应被提醒",
+    "expect_no_cured_meat": "蛋白推荐不得含腊味/火腿",
+    "expect_cut": "体脂远高于目标应判减脂"
+  },
+  "meals": [
+    "咸菜"
+  ]
+}

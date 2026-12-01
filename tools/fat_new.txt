@@ -1,0 +1,11 @@
+﻿mesh: app\src\main\assets\model3d\body_male.bin verts 33640
+BASE crease p99=39.2 max=179.8  (degenerate-face edges: 10419/94672)
+ALL_FAT norm sp=0.55       maxDisp= 13.0 p99=  7.9cm | crease p99= 39.7 max=179.8 | added p99=  6.9 max=148.4 | #added>25°=  75 | #added>25°(无退化面)=  75
+ALL_FAT norm sp=0.40       maxDisp=  9.5 p99=  5.7cm | crease p99= 39.5 max=179.9 | added p99=  4.9 max=140.7 | #added>25°=  53 | #added>25°(无退化面)=  52
+single abdomen             maxDisp=  9.5 p99=  5.7cm | crease p99= 39.2 max=179.8 | added p99=  2.8 max= 41.1 | #added>25°=  20 | #added>25°(无退化面)=  20
+single glute               maxDisp=  4.6 p99=  1.9cm | crease p99= 39.2 max=179.8 | added p99=  0.6 max= 21.3 | #added>25°=   0 | #added>25°(无退化面)=   0
+single chest               maxDisp=  3.9 p99=  2.8cm | crease p99= 39.2 max=179.8 | added p99=  2.6 max= 54.6 | #added>25°=  19 | #added>25°(无退化面)=  19
+single thigh               maxDisp=  6.0 p99=  3.8cm | crease p99= 39.2 max=179.8 | added p99=  1.7 max= 14.2 | #added>25°=   0 | #added>25°(无退化面)=   0
+single calf                maxDisp=  2.7 p99=  1.3cm | crease p99= 39.2 max=179.8 | added p99=  1.2 max= 11.5 | #added>25°=   0 | #added>25°(无退化面)=   0
+single upperarm            maxDisp=  2.0 p99=  1.6cm | crease p99= 39.5 max=179.9 | added p99=  2.4 max=140.7 | #added>25°=  35 | #added>25°(无退化面)=  34
+single forearm             maxDisp=  4.6 p99=  1.5cm | crease p99= 39.3 max=179.8 | added p99=  1.6 max= 21.1 | #added>25°=   0 | #added>25°(无退化面)=   0

@@ -1,0 +1,13 @@
+﻿xray switch currently: False
+base(skin)     bodyPx= 335493 meanRGB=[0.467 0.33  0.281] muscleDarkRed(R>.35,G<.30)=0.168
+abdomen 95% changed px = 54322   (旧版 1.0 系数: 98,947)
+xray switch: (1188, 2032, 1370, 2200)
+xray           bodyPx= 335493 meanRGB=[0.44  0.264 0.235] muscleDarkRed(R>.35,G<.30)=0.410
+belly box mean base=[0.587 0.472 0.426] xray=[0.561 0.423 0.389]
+redness (R-B) base=0.186 xray=0.205 ; darkness drop=0.046
+toggle back, diff vs base = 0 px
+fat-max        bodyPx= 364737 meanRGB=[0.465 0.328 0.279] muscleDarkRed(R>.35,G<.30)=0.171
+  row y=1000 width base=337 fat=395
+  row y=1150 width base=282 fat=309
+  row y=1300 width base=201 fat=246
+fat total px gain: 29244

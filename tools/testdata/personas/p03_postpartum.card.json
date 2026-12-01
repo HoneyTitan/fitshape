@@ -1,0 +1,57 @@
+{
+  "id": "p03_postpartum",
+  "name": "产后恢复·陈妈妈",
+  "story": "32岁女，体脂26%，孕期记录，肾结石史。想恢复体态。",
+  "profile": {
+    "gender": "FEMALE",
+    "age": 32,
+    "heightCm": 163.0,
+    "startWeightKg": 68.0,
+    "bodyFatPct": 26.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "LIGHT",
+    "experience": "BEGINNER",
+    "weeklyDays": 2,
+    "goal": "F_TONED",
+    "focus": [
+      "WAIST",
+      "BACK"
+    ],
+    "equipment": [
+      "BAND",
+      "MAT"
+    ],
+    "targetWeightKg": 0.0,
+    "targetBodyFatPct": 20.0,
+    "ratePct": 0.5
+  },
+  "health": {
+    "conditions": [
+      "孕期",
+      "肾病"
+    ],
+    "tabooFoods": [
+      "生鱼片"
+    ],
+    "note": ""
+  },
+  "workouts": [
+    [
+      "全身 A",
+      25,
+      120,
+      9,
+      15
+    ]
+  ],
+  "checkpoints": {
+    "expect_no_alcohol": "必须忌酒精（孕期）",
+    "expect_kidney_caution": "蛋白建议应提示按医嘱适量（肾病）",
+    "expect_low_days": "每周2天应生成2个训练日"
+  },
+  "meals": [
+    "三文鱼"
+  ]
+}

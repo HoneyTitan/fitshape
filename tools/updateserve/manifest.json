@@ -1,0 +1,10 @@
+{
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apkUrl": "http://127.0.0.1:8000/fitshape-1.4.apk",
+  "sha256": "32688b591355a48adc7465c3d5893c30cd03bf74222c8a7922632c45e10d222a",
+  "sizeBytes": 17294995,
+  "changelog": "一键更新：后台下载后自动弹出安装",
+  "minSdk": 26,
+  "mandatory": false
+}

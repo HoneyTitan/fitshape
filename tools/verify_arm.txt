@@ -1,0 +1,8 @@
+﻿screen texts: ['3D 身体模型', '3D Scan Store 网格 · 拖动旋转 · 滑杆调整部位', '手动调节', '0 = 很少 · 50 = 平均 · 100 = 很多', '腹部脂肪', '50', '上臂脂肪', '50', '大腿脂肪', '50']
+viewport box: (176, 1776, 0, 1440) slider: (308, 2036, 1300, 2190)
+BASE coverage=0.1456 bbox=(197, 0, 1173, 1599) aspect=0.610 meanRGB=[0.466 0.332 0.284]
+arm_fat        max changed= 62361 px centroid=(752,758) relY=0.47
+arm_fat        min changed= 42458 px centroid=(770,714) relY=0.45
+glute          max changed= 12631 px centroid=(845,972) relY=0.61
+glute          min changed=   919 px centroid=(742,984) relY=0.61
+SUMMARY {'arm_fat_max': 62361, 'arm_fat_min': 42458, 'glute_max': 12631, 'glute_min': 919}
