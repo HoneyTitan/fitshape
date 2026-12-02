@@ -50,10 +50,10 @@ SOFTWARE.
 
 `app/src/main/res/drawable-nodpi/body_contour_female_figure.png` 与 `body_contour_male_figure.png`
 
-- **来源**：由用户提供的参考图（服装设计用 croquis 线稿）提取而来
+- **来源**：由用户提供的两张参考图（女性、男性各一张，croquis 线稿）分别提取而来
 - **处理**：提取线条 → 去掉胸部与下体的敏感细节（只保留外轮廓）→ 白色描边 + 运行时染色
-- **男性版本**：以同一张线稿为基准，按身高分段做横向比例变换（肩宽、腰直、髋窄）生成，保证笔触一致
-- **生成脚本**：`tools/build_croquis_assets.py`（可随时重跑）
+- **男性版本**：由用户提供的男性参考图提取；同样去掉了乳头与下体线条，并清除了右下角「AI 生成」水印
+- **生成脚本**：`tools/build_croquis_assets.py`（女性）、`tools/build_male_from_ref.py`（男性），可随时重跑
 - **许可证：未知 / 未核实**。参考图由用户提供，版权归属与商用授权需由用户自行确认。
   如后续取得明确授权或换用 CC0 素材，替换上述两张 PNG 即可，代码无需改动。
 
