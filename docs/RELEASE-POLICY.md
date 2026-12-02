@@ -105,3 +105,26 @@ git config --global https.proxy http://127.0.0.1:10810
 判断方法：`Invoke-WebRequest https://github.com` 成功但 `git ls-remote` 失败 → 就是代理没走。
 
 > 发布员在推送失败时先查这条，不要反复重试或怀疑令牌。
+## 八、更新源必须国内可达（2026-12 修订）
+
+**背景**：v1.5 用户实测报错 `failed to connect to raw.githubusercontent.com ... after 10000ms`。
+`raw.githubusercontent.com` 在中国大陆经常不可达，只用它 = 更新功能对国内用户完全不可用。
+
+**现在的规则**：
+
+1. 清单与 APK 都必须**多源**，App 侧依次尝试，任一成功即可。
+2. 清单首选 **jsDelivr**（国内有节点）：
+   `https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json`
+   备选：`fastly.jsdelivr.net`、`gcore.jsdelivr.net`、`raw.githubusercontent.com`
+3. APK 主地址用 GitHub Release，镜像写进清单的 `apkMirrors`（jsDelivr 指向仓库内的同版本 APK）。
+4. 需要镜像的 APK 必须提交到 `tools/updateserve/fitshape-<版本>.apk`（`.gitignore` 已加例外）。
+
+**jsDelivr 缓存陷阱（必读）**：
+
+- jsDelivr 对 `@main` 的**分支解析有约 12 小时缓存**，`purge.jsdelivr.net` 只能刷文件、刷不掉分支指针。
+- 因此发版后**清单内容可能最长延迟 12 小时才生效**。
+- 想立刻生效：把清单写成**版本化文件名**（如 `manifest-1.7.json`）并在打包时把该路径写进 `-PupdateUrl`，
+  新路径没有历史缓存，立即可用。这是后续发布推荐做法。
+
+**验证方法**：在一台**连不上 raw.githubusercontent** 的网络环境（或用本机模拟器，它的 raw 也不通）装包，
+点「检查更新」，必须返回「已是新版本」或「发现新版本」，而不是「检查更新失败」。
