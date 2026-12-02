@@ -55,10 +55,16 @@ class Updater(private val context: Context) {
      * 只用它会直接导致「检查更新失败」。jsDelivr 在国内有节点，作为首选镜像。
      */
     private val manifestUrls: List<String> = buildList {
-        if (primaryManifestUrl.isNotBlank()) add(primaryManifestUrl)
-        add("https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
+        val primary = primaryManifestUrl
+        if (primary.isNotBlank()) {
+            add(primary)
+            // 同一条路径换 jsDelivr 的不同 CDN 域名：某个节点被墙/故障时仍能取到同一份清单
+            for (host in listOf("fastly.jsdelivr.net", "gcore.jsdelivr.net", "testingcf.jsdelivr.net")) {
+                add(primary.replace("cdn.jsdelivr.net", host))
+            }
+        }
+        // 最后兜底：仓库里的「最新清单」。可能滞后一版，但保证旧版本用户至少能查到某个可升级版本
         add("https://fastly.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
-        add("https://gcore.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
         add("https://raw.githubusercontent.com/HoneyTitan/fitshape/main/tools/updateserve/manifest.json")
     }.filter { UpdateManifest.isUrlAcceptable(it) }.distinct()
 

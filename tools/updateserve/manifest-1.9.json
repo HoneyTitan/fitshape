@@ -1,0 +1,14 @@
+{
+  "versionCode": 10,
+  "versionName": "1.9",
+  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.9/fitshape-1.9.apk",
+  "sha256": "28a308905cdf3070e582003eb7110e62741092d469529a90b48650a8465bee79",
+  "sizeBytes": 17557847,
+  "changelog": "更新地址多 CDN 兜底；检查更新有可见反馈。",
+  "minSdk": 26,
+  "mandatory": false,
+  "apkMirrors": [
+    "https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.9.apk",
+    "https://fastly.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.9.apk"
+  ]
+}
