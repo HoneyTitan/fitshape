@@ -76,7 +76,7 @@ fun ProfileScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Caps("PROFILE")
+            Caps("个人资料 · 数据只存本机")
             Text("我的", style = MaterialTheme.typography.headlineLarge)
         }
 
@@ -93,27 +93,21 @@ fun ProfileScreen(
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Caps("目标 · ${goal.label}")
-                            // 需求5：显示「当前体重 → 目标」，随称重联动
-                            Text(
+                            Spacer(Modifier.height(6.dp))
+                            // 三行网格：当前 → 目标，数字右对齐成列，不再堆成一团小灰字
+                            GoalRow(
+                                "体重",
                                 "${fmt1(vm.currentWeightKg())} → ${fmt1(profile.targetWeightKg)} kg",
-                                style = MaterialTheme.typography.headlineSmall,
+                                strong = true,
                             )
-                            Text(
-                                "体脂 ${fmt1(vm.currentBodyFatPct() ?: profile.startBodyFatPct())}% → ${fmt1(profile.targetBodyFatPct)}%",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                "起始 ${fmt1(profile.startWeightKg)} kg · 改体重会按去脂体重守恒自动更新目标",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = palette.accent,
+                            GoalRow(
+                                "体脂",
+                                "${fmt1(vm.currentBodyFatPct() ?: profile.startBodyFatPct())}% → ${fmt1(profile.targetBodyFatPct)}%",
                             )
                             if (target != null) {
-                                Spacer(Modifier.height(4.dp))
-                                Tag(
-                                    "${phaseLabel(target.phase)} · ${fmt0(target.kcal)} kcal/天 · 蛋白 ${fmt0(target.proteinG)} g",
-                                    color = palette.lime,
-                                    filled = true,
+                                GoalRow(
+                                    "每日",
+                                    "${fmt0(target.kcal)} kcal · 蛋白 ${fmt0(target.proteinG)} g",
                                 )
                             }
                         }
@@ -124,37 +118,38 @@ fun ProfileScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    // 起始记录只留一行：日期与身高；「去脂体重守恒」说明只出现在这里一次
                     if (profile.createdAt > 0) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "起始记录：${profile.startWeightKg} kg · ${profile.heightCm.toInt()} cm · " +
-                                "${java.time.Instant.ofEpochMilli(profile.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate()}",
+                            "起始 ${fmt1(profile.startWeightKg)} kg · ${profile.heightCm.toInt()} cm · " +
+                                java.time.Instant.ofEpochMilli(profile.createdAt)
+                                    .atZone(java.time.ZoneId.systemDefault()).toLocalDate() +
+                                " ｜ 改体重按去脂体重守恒更新目标",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                         )
                     }
                 }
             }
         }
 
+        // 当前/目标数字已在顶部目标块按「当前 → 目标」成列显示，
+        // 这里只保留修改入口，避免同一组数字出现两遍
         item {
             FsCard(padding = PaddingValues(16.dp)) {
                 Column {
-                    SectionHeader("身体数据")
-                    Spacer(Modifier.height(6.dp))
-                    Row(Modifier.fillMaxWidth()) {
-                        StatTile("当前体重", fmt1(vm.currentWeightKg()), "kg", Modifier.weight(1f))
-                        StatTile("体脂", vm.currentBodyFatPct()?.let { fmt1(it) } ?: "—", "%", Modifier.weight(1f), tint = palette.accent)
-                        StatTile("目标体重", fmt1(profile.targetWeightKg), "kg", Modifier.weight(1f))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("记录今天的数据", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "晨起空腹称重最准；体脂可留空，用围度估算",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        GhostButton("记录") { showWeight = true }
                     }
-                    Spacer(Modifier.height(10.dp))
-                    PrimaryButton("修改体重 / 体脂", Modifier.fillMaxWidth()) { showWeight = true }
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "修改后目标体重会按去脂体重守恒自动更新，首页、计划与此处保持一致。",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         }
@@ -509,3 +504,24 @@ fun ProfileScreen(
 
 private fun com.fitshape.model.Profile.startBodyFatPct(): Double =
     this.bodyFatPct ?: com.fitshape.core.CalorieMath.resolveBodyFat(this, this.startWeightKg).first
+
+/** 目标块的表格行：标签定宽，数值右对齐，保证三行成列 */
+@Composable
+private fun GoalRow(label: String, value: String, strong: Boolean = false) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.width(34.dp),
+        )
+        Text(
+            value,
+            style = if (strong) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+    }
+}

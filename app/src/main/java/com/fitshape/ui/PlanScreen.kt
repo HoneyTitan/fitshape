@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -103,7 +104,7 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = FsSpace.page, end = FsSpace.page, top = 10.dp, bottom = 36.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // 标题：大标题 + 一行极简说明（去掉原来的多行文字）
         item {
@@ -150,8 +151,8 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
                     Text(
                         "顺延一次",
                         style = MaterialTheme.typography.labelLarge,
-                        color = palette.accent,
-                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onSurfaceVariant,
+                        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
                         modifier = Modifier.clickNoRipple { showSkipConfirm = true },
                     )
                 }
@@ -186,42 +187,62 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
             }
         }
 
-        // 状态分支（保留，但收进一张低调的卡片）
+        // 今天状态：默认只占一行，点开才展开选项，别再跟计划卡抢注意力
         item {
+            var statusOpen by remember { mutableStateOf(false) }
             FsCard(container = scheme.surfaceContainerHigh) {
                 Column {
-                    Text("今天状态", style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        "状态不好可以降级，不用硬撑。",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    FatigueAdaptation.State.entries.chunked(2).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            row.forEach { s ->
-                                Box(Modifier.weight(1f)) {
-                                    Pill(s.label, adaptState == s, modifier = Modifier.fillMaxWidth()) {
-                                        adaptState = s
+                    Row(
+                        Modifier.fillMaxWidth().clickNoRipple { statusOpen = !statusOpen },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            if (adaptState == FatigueAdaptation.State.NORMAL) "今天状态：正常 · 可降级"
+                            else "今天状态：${adaptState.label}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = scheme.onSurface,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            if (statusOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            null, tint = scheme.onSurfaceVariant,
+                        )
+                    }
+                    AnimatedVisibility(statusOpen) {
+                        Column {
+                            Spacer(Modifier.height(10.dp))
+                            FatigueAdaptation.State.entries.chunked(2).forEach { row ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    row.forEach { st ->
+                                        Box(Modifier.weight(1f)) {
+                                            StatusPill(
+                                                st.label,
+                                                adaptState == st,
+                                                Modifier.fillMaxWidth(),
+                                            ) { adaptState = st }
+                                        }
+                                    }
+                                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                                }
+                                Spacer(Modifier.height(6.dp))
+                            }
+                            if (adaptState != FatigueAdaptation.State.NORMAL) {
+                                val usable = vm.planDayForToday() ?: nextDay
+                                Spacer(Modifier.height(4.dp))
+                                if (usable == null) {
+                                    Text(
+                                        "今天不是训练日，好好休息。",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = scheme.onSurfaceVariant,
+                                    )
+                                } else {
+                                    val adjusted = FatigueAdaptation.apply(usable, adaptState)
+                                    Text(adjusted.note, style = MaterialTheme.typography.bodySmall, color = palette.peach)
+                                    if (adjusted.exercises.isNotEmpty()) {
+                                        Spacer(Modifier.height(10.dp))
+                                        PrimaryButton("按降级方案开始", Modifier.fillMaxWidth()) { onStartWorkout(adjusted) }
                                     }
                                 }
-                            }
-                            if (row.size == 1) Spacer(Modifier.weight(1f))
-                        }
-                        Spacer(Modifier.height(6.dp))
-                    }
-                    if (adaptState != FatigueAdaptation.State.NORMAL) {
-                        val usable = vm.planDayForToday() ?: nextDay
-                        Spacer(Modifier.height(4.dp))
-                        if (usable == null) {
-                            Text("今天不是训练日，好好休息。", style = MaterialTheme.typography.bodySmall, color = palette.accent)
-                        } else {
-                            val adjusted = FatigueAdaptation.apply(usable, adaptState)
-                            Text(adjusted.note, style = MaterialTheme.typography.bodySmall, color = palette.peach)
-                            if (adjusted.exercises.isNotEmpty()) {
-                                Spacer(Modifier.height(10.dp))
-                                PrimaryButton("按降级方案开始", Modifier.fillMaxWidth()) { onStartWorkout(adjusted) }
                             }
                         }
                     }
@@ -509,5 +530,32 @@ private fun DayCard(
                 }
             }
         }
+    }
+}
+
+/** 状态选项：选中用浅底+强调色文字，避免与主按钮抢同一块实心绿 */
+@Composable
+private fun StatusPill(
+    text: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val palette = LocalFsPalette.current
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        modifier
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(FsRadius.pill))
+            .background(if (selected) palette.accent.copy(alpha = 0.14f) else scheme.surface)
+            .clickNoRipple(onClick)
+            .padding(vertical = 9.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) palette.accent else scheme.onSurfaceVariant,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+        )
     }
 }
