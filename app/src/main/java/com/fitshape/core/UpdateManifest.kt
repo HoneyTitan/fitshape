@@ -1,7 +1,9 @@
 package com.fitshape.core
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.intOrNull
@@ -34,6 +36,8 @@ data class UpdateManifest(
     val changelog: String = "",
     val minSdk: Int = 26,
     val mandatory: Boolean = false,
+    /** APK 备用地址（主地址不通时依次尝试，例如国内 CDN 镜像） */
+    val apkMirrors: List<String> = emptyList(),
 ) {
     companion object {
         private val lenient = Json { ignoreUnknownKeys = true; isLenient = true }
@@ -46,6 +50,10 @@ data class UpdateManifest(
             fun int(k: String) = runCatching { obj[k]?.jsonPrimitive?.intOrNull }.getOrNull()
             fun long(k: String) = runCatching { obj[k]?.jsonPrimitive?.longOrNull }.getOrNull()
             fun bool(k: String) = runCatching { obj[k]?.jsonPrimitive?.booleanOrNull }.getOrNull()
+            fun strList(k: String): List<String> = runCatching {
+                (obj[k] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }
+                    ?.filter { it.isNotBlank() } ?: emptyList()
+            }.getOrNull() ?: emptyList()
 
             val code = int("versionCode") ?: return null
             val url = str("apkUrl")?.takeIf { it.isNotBlank() } ?: return null
@@ -59,6 +67,7 @@ data class UpdateManifest(
                 changelog = str("changelog") ?: "",
                 minSdk = int("minSdk") ?: 26,
                 mandatory = bool("mandatory") ?: false,
+                apkMirrors = strList("apkMirrors"),
             )
         }
 

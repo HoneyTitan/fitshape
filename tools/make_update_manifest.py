@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """生成更新清单（manifest.json），并可一键在本机起一个测试用静态服务器。
 
 用法：
@@ -68,6 +68,7 @@ if __name__ == "__main__":
     ap.add_argument("--changelog", default="", help="更新说明")
     ap.add_argument("--mandatory", action="store_true", help="标记为强制更新")
     ap.add_argument("--serve", action="store_true", help="生成后在本机起静态服务器（默认 8000 端口）")
+    ap.add_argument("--mirrors", default="", help="APK 备用地址，逗号分隔（国内 CDN 镜像）")
     args = ap.parse_args()
 
     apk = Path(args.apk)
@@ -91,6 +92,7 @@ if __name__ == "__main__":
         "changelog": args.changelog,
         "minSdk": 26,
         "mandatory": bool(args.mandatory),
+        "apkMirrors": [u.strip() for u in args.mirrors.split(",") if u.strip()],
     }
     mpath = out / "manifest.json"
     mpath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

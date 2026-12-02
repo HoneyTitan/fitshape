@@ -14,8 +14,8 @@ android {
         applicationId = "com.fitshape"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
 
         // 更新清单地址由发布者构建时指定，普通用户看不到也不需要配置：
         //   gradle :app:assembleRelease -PupdateUrl=https://your.domain/fitshape/manifest.json

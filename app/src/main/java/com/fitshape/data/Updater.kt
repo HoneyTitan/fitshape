@@ -44,11 +44,25 @@ class Updater(private val context: Context) {
      * 更新地址由发布者写在 strings.xml 的 update_manifest_url。
      * 普通用户不需要看到、也无法修改——他们只需要点「更新」。
      */
-    private val manifestUrl: String = runCatching {
+    private val primaryManifestUrl: String = runCatching {
         context.getString(com.fitshape.R.string.update_manifest_url).trim()
     }.getOrDefault("")
 
-    fun isConfigured(): Boolean = manifestUrl.isNotBlank() && UpdateManifest.isUrlAcceptable(manifestUrl)
+    /**
+     * 清单地址按可用性依次尝试。
+     *
+     * 为什么需要多个：`raw.githubusercontent.com` 在中国大陆经常不可达（DNS 污染/连接超时），
+     * 只用它会直接导致「检查更新失败」。jsDelivr 在国内有节点，作为首选镜像。
+     */
+    private val manifestUrls: List<String> = buildList {
+        if (primaryManifestUrl.isNotBlank()) add(primaryManifestUrl)
+        add("https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
+        add("https://fastly.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
+        add("https://gcore.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/manifest.json")
+        add("https://raw.githubusercontent.com/HoneyTitan/fitshape/main/tools/updateserve/manifest.json")
+    }.filter { UpdateManifest.isUrlAcceptable(it) }.distinct()
+
+    fun isConfigured(): Boolean = manifestUrls.isNotEmpty()
 
     fun currentVersionCode(): Int = runCatching {
         context.packageManager.getPackageInfo(context.packageName, 0).let {
@@ -63,10 +77,18 @@ class Updater(private val context: Context) {
     /** 拉取清单并判断是否有更新 */
     suspend fun check(): UpdateState = withContext(Dispatchers.IO) {
         if (!isConfigured()) return@withContext UpdateState.NotConfigured
-        val raw = runCatching { httpGetText(manifestUrl) }.getOrElse {
-            return@withContext UpdateState.Failed("检查更新失败：${it.message ?: "网络不可用"}")
+        var raw: String? = null
+        var lastError: String? = null
+        for (url in manifestUrls) {
+            val text = runCatching { httpGetText(url) }.getOrNull()
+            if (text != null && UpdateManifest.parse(text) != null) {
+                raw = text
+                break
+            }
+            lastError = lastError ?: "无法连接更新服务器"
         }
-        val manifest = UpdateManifest.parse(raw)
+        val body = raw ?: return@withContext UpdateState.Failed("检查更新失败：$lastError（已尝试多个地址）")
+        val manifest = UpdateManifest.parse(body)
             ?: return@withContext UpdateState.Failed("更新信息格式不正确")
         if (!UpdateManifest.isUrlAcceptable(manifest.apkUrl)) {
             return@withContext UpdateState.Failed("更新地址不安全（需 HTTPS）")
@@ -87,50 +109,63 @@ class Updater(private val context: Context) {
     ): UpdateState = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "update").apply { mkdirs() }
         val out = File(dir, "fitshape-${manifest.versionCode}.apk")
-        runCatching {
-            val conn = (URL(manifest.apkUrl).openConnection() as HttpURLConnection).apply {
-                connectTimeout = 15_000
-                readTimeout = 60_000
-                instanceFollowRedirects = true
-                requestMethod = "GET"
-            }
-            try {
-                if (conn.responseCode !in 200..299) error("HTTP ${conn.responseCode}")
-                val total = conn.contentLengthLong.takeIf { it > 0 } ?: manifest.sizeBytes
-                conn.inputStream.use { input ->
-                    out.outputStream().use { o ->
-                        val buf = ByteArray(64 * 1024)
-                        var got = 0L
-                        var last = 0L
-                        while (true) {
-                            val n = input.read(buf)
-                            if (n <= 0) break
-                            o.write(buf, 0, n)
-                            got += n
-                            if (got - last > 256 * 1024) {
-                                last = got
-                                onProgress(got, total)
-                            }
-                        }
-                        onProgress(got, total)
-                    }
-                }
-            } finally {
-                conn.disconnect()
-            }
-        }.getOrElse {
+
+        // 主地址 + 镜像依次尝试：国内访问 GitHub 资产经常超时，镜像（如 jsDelivr）能救回来
+        val sources = (listOf(manifest.apkUrl) + manifest.apkMirrors)
+            .filter { UpdateManifest.isUrlAcceptable(it) }
+            .distinct()
+
+        var lastError: String? = null
+        for (src in sources) {
             out.delete()
-            return@withContext UpdateState.Failed("下载失败：${it.message ?: "未知错误"}")
-        }
-        // 校验 sha256（清单给了才校验）
-        if (manifest.sha256.isNotBlank()) {
-            val actual = sha256Of(out)
-            if (!UpdateManifest.shaMatches(manifest.sha256, actual)) {
-                out.delete()
-                return@withContext UpdateState.Failed("安装包校验失败，已丢弃")
+            val ok = runCatching {
+                val conn = (URL(src).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15_000
+                    readTimeout = 60_000
+                    instanceFollowRedirects = true
+                    requestMethod = "GET"
+                }
+                try {
+                    if (conn.responseCode !in 200..299) error("HTTP ${conn.responseCode}")
+                    val total = conn.contentLengthLong.takeIf { it > 0 } ?: manifest.sizeBytes
+                    conn.inputStream.use { input ->
+                        out.outputStream().use { o ->
+                            val buf = ByteArray(64 * 1024)
+                            var got = 0L
+                            var last = 0L
+                            while (true) {
+                                val n = input.read(buf)
+                                if (n <= 0) break
+                                o.write(buf, 0, n)
+                                got += n
+                                if (got - last > 256 * 1024) {
+                                    last = got
+                                    onProgress(got, total)
+                                }
+                            }
+                            onProgress(got, total)
+                        }
+                    }
+                } finally {
+                    conn.disconnect()
+                }
+            }.onFailure { lastError = it.message ?: "网络不可用" }.isSuccess
+
+            if (!ok) continue
+
+            if (manifest.sha256.isNotBlank()) {
+                val actual = sha256Of(out)
+                if (!UpdateManifest.shaMatches(manifest.sha256, actual)) {
+                    out.delete()
+                    lastError = "安装包校验不一致"
+                    continue
+                }
             }
+            return@withContext UpdateState.ReadyToInstall(out, manifest)
         }
-        UpdateState.ReadyToInstall(out, manifest)
+
+        out.delete()
+        UpdateState.Failed("下载失败：${lastError ?: "网络不可用"}（已尝试备用地址）")
     }
 
     /**

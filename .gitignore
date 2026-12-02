@@ -1,4 +1,4 @@
-# ---- Android / Gradle ----
+﻿# ---- Android / Gradle ----
 .gradle/
 .kotlin/
 build/
@@ -27,6 +27,8 @@ local.properties
 
 # ---- 本地更新测试用的临时目录内容（清单结构示例保留）----
 tools/updateserve/*.apk
+# 例外：要镜像到 jsDelivr 的那一份必须进仓库（国内 raw.githubusercontent 不可用）
+!tools/updateserve/fitshape-*.apk
 
 # ---- 日志 ----
 *.log
