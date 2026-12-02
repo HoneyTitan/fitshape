@@ -86,7 +86,7 @@ fun ProfileScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BodySilhouette(
                             goal = goal,
-                            modifier = Modifier.height(140.dp).width(84.dp),
+                            modifier = Modifier.height(160.dp).width(96.dp),
                             color = palette.accent,
                             showGround = false,
                         )
