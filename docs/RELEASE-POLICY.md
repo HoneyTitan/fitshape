@@ -1,4 +1,4 @@
-# 发布与凭证规范
+﻿# 发布与凭证规范
 
 > 责任岗位：**总经办 · 发布员（general/publisher）**
 > 触发：用户说「发版 / 发布 / 更新版本 / 上传 APK / 改版本号」时，交给这个岗位。
@@ -85,3 +85,23 @@ Android 不支持「撤回已安装的版本」。所以：
 当前 **公开**（`HoneyTitan/fitshape`）。这是自动更新能工作的前提——私有仓库的 Release 资产需要令牌才能下载，App 没有也不该有令牌。
 
 改可见性属于影响所有用户决策，**必须由用户决定**，发布员不得自行更改。
+
+## 七、网络：git 必须走本机代理
+
+本机系统代理是 `127.0.0.1:10810`。**直接 `git push` 会被重置**（`Recv failure: Connection was reset`），
+即使浏览器能打开 GitHub。git 不读系统代理，必须显式指定：
+
+```powershell
+git -c http.proxy=http://127.0.0.1:10810 -c https.proxy=http://127.0.0.1:10810 push origin main
+```
+
+或一次性写进配置：
+
+```powershell
+git config --global http.proxy http://127.0.0.1:10810
+git config --global https.proxy http://127.0.0.1:10810
+```
+
+判断方法：`Invoke-WebRequest https://github.com` 成功但 `git ls-remote` 失败 → 就是代理没走。
+
+> 发布员在推送失败时先查这条，不要反复重试或怀疑令牌。
