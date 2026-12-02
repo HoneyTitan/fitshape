@@ -17,8 +17,16 @@
 1. 单测：`$env:JAVA_HOME='F:\DevTools\jdk-17'; F:\DevTools\gradle-8.9\bin\gradle.bat :app:testDebugUnitTest --rerun-tasks --no-daemon` 全绿。
 2. 构建：`:app:assembleDebug` 成功。
 3. 模拟器手测：返回导航、首页二次确认、体重联动、同日训练累加、多机型不溢出。
-4. 安全：离线、无网络权限、本地数据可清除、不记录敏感信息。
+4. 安全：用户数据仅存本机、不上传；网络权限（`INTERNET` + `REQUEST_INSTALL_PACKAGES`）**只用于应用内更新**，不得引入统计/广告/账号；本地数据可清除。
 5. 文档与代码不一致时，以代码、测试输出、截图为准。
+
+## 发布
+
+- 发布与版本号由 **总经办 · 发布员（`general/publisher`）** 负责：契约用
+  `org.mjs prompt general/publisher --task "…"` 渲染。
+- 版本号、凭证处理、发布验收、发错回滚：一律按 [`docs/RELEASE-POLICY.md`](docs/RELEASE-POLICY.md) 执行。
+- 硬规则：`versionCode` 严格递增且与 `manifest.json` 一致；PAT 不回显、不提交、不写日志；
+  发布后必须亲自验证用户端能收到更新；改仓库可见性必须由用户决定。
 
 ## 事实纪律
 
