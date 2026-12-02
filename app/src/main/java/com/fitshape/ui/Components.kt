@@ -1,4 +1,4 @@
-﻿package com.fitshape.ui
+package com.fitshape.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -36,6 +36,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.platform.LocalContext
+import com.fitshape.data.BodyOutlines
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -471,7 +475,12 @@ fun MacroBar(label: String, current: Double, goal: Double, color: Color) {
     }
 }
 
-// ---------------- 身材剪影 ----------------
+// ---------------- 身材剪影（真实人体轮廓线） ----------------
+/**
+ * 只描边、不填充的人体轮廓。
+ * 几何来自 MIT 许可的解剖路径，按肌群分块——肌肉量越高，画出的肌群分界越多、线越重，
+ * 于是同一套解剖下能表达「清瘦 → 大肌肉」的递进，而不是四个一模一样的图形。
+ */
 @Composable
 fun BodySilhouette(
     goal: GoalBody,
@@ -479,92 +488,62 @@ fun BodySilhouette(
     color: Color = LocalFsPalette.current.accent,
     showGround: Boolean = true,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val outline = remember(goal.gender) {
+        if (goal.gender == Gender.MALE) BodyOutlines.male(context) else BodyOutlines.female(context)
+    }
+    val groups = remember(outline, goal.muscleBias) {
+        BodyOutlines.visibleGroups(outline, goal.muscleBias)
+    }
+    // 预先把矢量路径建一次，避免每帧重建上万个点
+    val cached = remember(outline, groups) {
+        groups.map { g ->
+            g.paths.map { flat ->
+                Path().apply {
+                    var i = 0
+                    while (i + 1 < flat.size) {
+                        val x = flat[i]
+                        val y = flat[i + 1]
+                        if (i == 0) moveTo(x, y) else lineTo(x, y)
+                        i += 2
+                    }
+                }
+            }
+        }
+    }
+    val vbW = outline.viewBox.getOrElse(0) { 724f }
+    val vbH = outline.viewBox.getOrElse(1) { 1448f }
+    // 肌肉量 → 线条浓度；肩宽 → 轻微横向拉伸，保留解剖不变形
+    val alpha = (0.42f + goal.muscleBias * 0.125f).coerceIn(0.42f, 1f)
+    val stretch = (0.95f + (goal.shoulder - 1f) * 0.30f).coerceIn(0.94f, 1.10f)
+    // 肌肉量也影响线宽：越壮线条越重，四条并排时才看得出递进
+    val weightScale = (0.72f + goal.muscleBias * 0.09f).coerceIn(0.72f, 1.18f)
+
     Canvas(modifier) {
-        val g = if (goal.gender == Gender.MALE) 1f else 0.86f
-        // 按肌肉倾向给深浅：清瘦最浅、大肌肉最深，四张卡一眼看出递进
-        val weight = (0.46f + goal.muscleBias * 0.11f).coerceIn(0.46f, 1f)
-        drawFigure(
-            shoulder = goal.shoulder * g,
-            waist = goal.waist,
-            hip = goal.hip * (if (goal.gender == Gender.FEMALE) 1.06f else 0.98f),
-            color = color.copy(alpha = weight),
-            ground = showGround,
-        )
-    }
-}
+        if (cached.isEmpty() || vbW <= 0f || vbH <= 0f) return@Canvas
+        val base = minOf(size.width / vbW, size.height / vbH)
+        val dx = (size.width - vbW * base * stretch) / 2f
+        val dy = (size.height - vbH * base) / 2f
+        val strokeW = (size.minDimension * 0.0075f * weightScale).coerceAtLeast(1.0.dp.toPx())
 
-private fun DrawScope.drawFigure(shoulder: Float, waist: Float, hip: Float, color: Color, ground: Boolean) {
-    val w = size.width
-    val h = size.height
-    val cx = w / 2f
-    val stroke = (w * 0.020f).coerceAtLeast(1.4.dp.toPx())
-    val headR = h * 0.052f
-    val headY = h * 0.085f
-    val shoulderY = h * 0.195f
-    val waistY = h * 0.395f
-    val hipY = h * 0.475f
-    val kneeY = h * 0.725f
-    val ankleY = h * 0.935f
-    val shHalf = w * 0.170f * shoulder
-    val waistHalf = w * 0.098f * waist
-    val hipHalf = w * 0.132f * hip
-
-    if (ground) {
-        drawLine(
-            color = color.copy(alpha = color.alpha * 0.35f),
-            start = Offset(cx - w * 0.13f, h * 0.965f),
-            end = Offset(cx + w * 0.13f, h * 0.965f),
-            strokeWidth = stroke * 0.6f,
-            cap = StrokeCap.Round,
-        )
-    }
-
-    // 头：空心圆（线性风格不填色）
-    drawCircle(color = color, radius = headR, center = Offset(cx, headY), style = Stroke(width = stroke))
-
-    // 肩线
-    drawLine(color, Offset(cx - shHalf, shoulderY), Offset(cx + shHalf, shoulderY), stroke, StrokeCap.Round)
-    // 躯干：肩→腰→髋，两侧各两段
-    for (sign in listOf(-1f, 1f)) {
-        drawLine(
-            color,
-            Offset(cx + sign * shHalf, shoulderY),
-            Offset(cx + sign * waistHalf, waistY),
-            stroke, StrokeCap.Round,
-        )
-        drawLine(
-            color,
-            Offset(cx + sign * waistHalf, waistY),
-            Offset(cx + sign * hipHalf, hipY),
-            stroke, StrokeCap.Round,
-        )
-    }
-    // 髋线（只画中间一段，两侧留给腿）
-    drawLine(
-        color,
-        Offset(cx - hipHalf * 0.52f, hipY),
-        Offset(cx + hipHalf * 0.52f, hipY),
-        stroke, StrokeCap.Round,
-    )
-
-    for (sign in listOf(-1f, 1f)) {
-        // 手臂：肩 → 肘（略外展）→ 腕
-        val shoulderP = Offset(cx + sign * shHalf * 0.92f, shoulderY + h * 0.008f)
-        val elbow = Offset(cx + sign * shHalf * 1.00f, h * 0.345f)
-        val wrist = Offset(cx + sign * shHalf * 0.88f, h * 0.505f)
-        drawLine(color, shoulderP, elbow, stroke, StrokeCap.Round)
-        drawLine(color, elbow, wrist, stroke, StrokeCap.Round)
-
-        // 腿：髋 → 膝 → 踝，再一段脚掌
-        val hipP = Offset(cx + sign * hipHalf * 0.50f, hipY)
-        val knee = Offset(cx + sign * hipHalf * 0.58f, kneeY)
-        val ankle = Offset(cx + sign * hipHalf * 0.44f, ankleY)
-        drawLine(color, hipP, knee, stroke, StrokeCap.Round)
-        drawLine(color, knee, ankle, stroke, StrokeCap.Round)
-        drawLine(
-            color, ankle, Offset(cx + sign * hipHalf * 0.72f, ankleY),
-            stroke * 0.85f, StrokeCap.Round,
-        )
+        if (showGround) {
+            drawLine(
+                color = color.copy(alpha = color.alpha * 0.20f),
+                start = Offset(size.width * 0.24f, size.height * 0.985f),
+                end = Offset(size.width * 0.76f, size.height * 0.985f),
+                strokeWidth = strokeW,
+                cap = StrokeCap.Round,
+            )
+        }
+        withTransform({
+            translate(dx, dy)
+            scale(base * stretch, base, pivot = Offset.Zero)
+        }) {
+            val style = Stroke(width = strokeW / base, cap = StrokeCap.Round, join = StrokeJoin.Round)
+            cached.forEach { subs ->
+                subs.forEach { path -> drawPath(path, color = color.copy(alpha = alpha), style = style) }
+            }
+        }
     }
 }
 

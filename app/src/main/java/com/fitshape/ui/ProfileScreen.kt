@@ -1,4 +1,4 @@
-﻿package com.fitshape.ui
+package com.fitshape.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
@@ -467,6 +467,13 @@ fun ProfileScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Start,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "人体轮廓几何来自 react-native-body-highlighter（MIT，© 2022 ELABBASSI Hicham），" +
+                            "仅取路径数据并改为描边绘制。",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     )
                     Spacer(Modifier.height(12.dp))
                     GhostButton("清空全部数据并重新开始") { confirmReset = true }
