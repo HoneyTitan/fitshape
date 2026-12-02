@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.4/fitshape-1.4.apk",
-  "sha256": "f1ace8824d8e7d8134f5483ea75906adcc7b46cd130dffc1d56a99fba70c97a0",
-  "sizeBytes": 17295051,
-  "changelog": "v1.4：Apple 式视觉重做；计划按第几次训练推进（顺延/自动续轮）；训练打卡日历；一键更新。",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.5/fitshape-1.5.apk",
+  "sha256": "3a9df63cad455520def2ce9e7893609458e3ea0145371556139b3163f456e6f4",
+  "sizeBytes": 17580047,
+  "changelog": "目标身材配图改为男/女人体线稿（croquis 风格）：去掉乳头与下体细节，保留腋下、大腿内侧等结构分界线；线稿随主题色渲染。",
   "minSdk": 26,
   "mandatory": false
 }
