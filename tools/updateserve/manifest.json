@@ -1,14 +1,14 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
-  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.7/fitshape-1.7.apk",
-  "sha256": "e4263445f29fb41a157bee74caa3c925724baba4d435114b0afa9dd9c2d152b7",
-  "sizeBytes": 17557847,
-  "changelog": "更换应用图标：黑底白色线条（跑步人形 + 心率线）。",
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://github.com/HoneyTitan/fitshape/releases/download/v1.8/fitshape-1.8.apk",
+  "sha256": "4b8ecd11dfb08a0b811dcdcdef9205ceb0814a97808bfe559229632989c12167",
+  "sizeBytes": 18072299,
+  "changelog": "修复点击检查更新没有反馈；多源检查取最高版本。",
   "minSdk": 26,
   "mandatory": false,
   "apkMirrors": [
-    "https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.7.apk",
-    "https://fastly.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.7.apk"
+    "https://cdn.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.8.apk",
+    "https://fastly.jsdelivr.net/gh/HoneyTitan/fitshape@main/tools/updateserve/fitshape-1.8.apk"
   ]
 }

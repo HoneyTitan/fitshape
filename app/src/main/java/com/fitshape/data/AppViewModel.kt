@@ -108,6 +108,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun updater() = Updater(getApplication())
 
     var updateState by mutableStateOf<UpdateState>(UpdateState.Idle)
+
+    /** 最近一次检查完成的时刻（毫秒）；用于界面上显示「刚刚检查」，让用户知道按钮真的生效了 */
+    var lastUpdateCheckAt by mutableStateOf(0L)
         private set
     private var autoChecked = false
 
@@ -124,6 +127,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             updateState = UpdateState.Checking
             updateState = updater().check()
+            lastUpdateCheckAt = System.currentTimeMillis()
         }
     }
 
@@ -132,6 +136,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             updateState = UpdateState.Checking
             updateState = updater().check()
+            lastUpdateCheckAt = System.currentTimeMillis()
         }
     }
 

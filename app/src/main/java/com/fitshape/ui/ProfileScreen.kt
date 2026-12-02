@@ -1,4 +1,4 @@
-﻿package com.fitshape.ui
+package com.fitshape.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -430,12 +432,38 @@ fun ProfileScreen(
                                 Spacer(Modifier.height(12.dp))
                                 PrimaryButton("重试", Modifier.fillMaxWidth()) { vm.startUpdate() }
                             }
+                            is com.fitshape.data.UpdateState.Checking -> {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(18.dp),
+                                        strokeWidth = 2.dp,
+                                        color = palette.accent,
+                                    )
+                                    Spacer(Modifier.width(12.dp))
+                                    Column(Modifier.weight(1f)) {
+                                        Text("正在检查更新…", style = MaterialTheme.typography.titleMedium)
+                                        Text(
+                                            "当前 ${vm.appVersionName()}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
                             else -> {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Text("已是新版本", style = MaterialTheme.typography.titleMedium)
                                         Text(
-                                            "当前 ${vm.appVersionName()}",
+                                            buildString {
+                                                append("当前 ${vm.appVersionName()}")
+                                                val at = vm.lastUpdateCheckAt
+                                                if (at > 0) {
+                                                    val min = ((System.currentTimeMillis() - at) / 60000).coerceAtLeast(0)
+                                                    append(" · ")
+                                                    append(if (min <= 0) "刚刚检查过" else "上次检查 ${min} 分钟前")
+                                                }
+                                            },
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
