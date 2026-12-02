@@ -1,4 +1,4 @@
-package com.fitshape.core
+﻿package com.fitshape.core
 
 import com.fitshape.model.Equipment
 import com.fitshape.model.Exercise
@@ -10,6 +10,7 @@ import com.fitshape.model.PlannedExercise
 import com.fitshape.model.Profile
 import com.fitshape.model.WeeklyPlan
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.random.Random
 
 /** 一次训练的侧重 */
@@ -64,12 +65,17 @@ object Planner {
         pool: List<Exercise>,
         target: EnergyTarget,
         seed: Long = System.currentTimeMillis(),
+        /** 本轮第几周（1 起）。用来算适应期/减量周，不是摆设 */
+        week: Int = 1,
     ): WeeklyPlan {
         val rnd = Random(seed)
+        val bmi = Progression.bmiOf(profile.heightCm, profile.startWeightKg)
+        val prog = Progression.of(week, profile.experience, bmi)
         val allowed = profile.equipment.map { it.id }.toSet() + Equipment.FREE_WEIGHT_IDS
         val focuses = splitFor(profile.weeklyDays, profile.experience)
         val focusMuscles = focusMuscles(profile)
         val used = HashMap<String, Int>()
+        val daysIds = mutableListOf<Set<String>>()
         val letters = "ABCDEF"
 
         val days = focuses.mapIndexed { i, focus ->
@@ -82,29 +88,35 @@ object Planner {
                 DayFocus.PULL -> if (sameKindBefore == 0) "拉 A" else "拉 B"
                 DayFocus.LEGS -> if (sameKindBefore == 0) "腿臀 A" else "腿臀 B"
             }
-            buildDay(i, title, focus, profile, pool, allowed, focusMuscles, target, used, rnd)
+            val prevIds = daysIds.getOrNull(i - 1) ?: emptySet()
+            val day = buildDay(
+                index = i, title = title, focus = focus, profile = profile, pool = pool,
+                allowed = allowed, focusMuscles = focusMuscles, target = target,
+                used = used, rnd = rnd, prog = prog,
+                variant = sameKindBefore, yesterdayIds = prevIds,
+            )
+            daysIds += day.exercises.map { it.exerciseId }.toSet()
+            day
         }
 
-        val weekdays = trainingWeekdays(profile.weeklyDays).sorted().joinToString("、") { "周${"一二三四五六日"[it - 1]}" }
-        val splitName = when (profile.weeklyDays.coerceIn(2, 6)) {
-            2 -> "两分化全身"
-            3 -> if (profile.experience == Experience.BEGINNER) "全身训练" else "推/拉/腿"
-            4 -> "上/下分化"
-            5 -> "推/拉/腿 + 上下肢"
-            else -> "推/拉/腿 双循环"
-        }
         val rationale = buildString {
-            append("按每周 ${profile.weeklyDays} 天安排「$splitName」，训练日：$weekdays。")
-            append("当前阶段「${target.phase.label}」：")
+            append("每周 ${profile.weeklyDays} 天：")
+            append(focuses.joinToString("、") { it.title })
+            append("。")
             append(
-                when (target.phase) {
-                    Phase.CUT -> "复合动作打底 + 中高次数，训练后补 15–20 分钟低强度有氧，优先保住肌肉。"
-                    Phase.BULK -> "以复合动作的渐进超负荷为主，组间充分休息，热量小幅盈余。"
-                    Phase.RECOMP -> "力量训练为主、有氧收尾，体重变化不大但围度与体脂会改善。"
-                    Phase.MAINTAIN -> "维持训练量，重点是动作质量与规律性。"
-                }
+                when (profile.experience) {
+                    Experience.BEGINNER -> "按新手安排，动作少、组数低，先建立动作习惯。"
+                    Experience.INTERMEDIATE -> "按有基础的强度安排，兼顾训练量与恢复。"
+                    Experience.ADVANCED -> "按进阶强度安排，组数动作都更足。"
+                },
             )
-            append("每周同一动作做到「+1 次」或「+2.5% 重量」即为进步；第 4 周把组数减 40% 做减量周。")
+            if (prog.volumePct < 100) {
+                append("本周是${prog.phase.label}（${prog.volumePct}% 量）：")
+                append(prog.note)
+            } else {
+                append(prog.note)
+            }
+            if (target.phase == Phase.CUT) append("有氧按坡度/配速给，消耗会随时长与体重变化。")
         }
 
         return WeeklyPlan(
@@ -133,6 +145,11 @@ object Planner {
         target: EnergyTarget,
         used: MutableMap<String, Int>,
         rnd: Random,
+        prog: Progression.Plan,
+        /** 同一侧重在同周出现第几次（用于换动作，避免两天一模一样） */
+        variant: Int = 0,
+        /** 上一个训练日已用过的动作，尽量避开 */
+        yesterdayIds: Set<String> = emptySet(),
     ): PlanDay {
         val level = when (profile.experience) {
             Experience.BEGINNER -> 1
@@ -144,24 +161,32 @@ object Planner {
             Experience.INTERMEDIATE -> 6
             Experience.ADVANCED -> 7
         }
-        val slots = slotsFor(focus).toMutableList()
-        extraPatternFor(profile, focus)?.let { if (slots.size < maxExercises + 1) slots.add(it) }
+        val base = slotsFor(focus).toMutableList()
+        extraPatternFor(profile, focus)?.let { if (base.size < maxExercises + 1) base.add(it) }
+        // 同侧重的第 2 天把槽位顺序轮转，并优先换动作，避免「两天练得一模一样」
+        val shift = if (base.isEmpty()) 0 else variant % base.size
+        val slots = (base.drop(shift) + base.take(shift)).toMutableList()
 
         val chosen = LinkedHashMap<String, PlannedExercise>()
         val dayIds = mutableSetOf<String>()
         for (pattern in slots) {
             if (chosen.size >= maxExercises) break
-            val ex = pick(pool, pattern, allowed, level, focusMuscles, used, dayIds, rnd) ?: continue
+            val ex = (if (yesterdayIds.isEmpty()) null else
+                pick(pool.filter { it.id !in yesterdayIds }, pattern, allowed, level, focusMuscles, used, dayIds, rnd))
+                ?: pick(pool, pattern, allowed, level, focusMuscles, used, dayIds, rnd)
+                ?: continue
             val p = prescription(target.phase, profile.experience, ex.pattern.isCompound)
             // 需求2 + 代言人意见：体脂高者适当加次数，但新手保持可完成的次数
             val bodyFat = CalorieMath.resolveBodyFat(profile, profile.startWeightKg).first
             val adapted = PlanScaler.adaptPrescription(p, target.phase, profile.experience, bodyFat)
+            // 适应期/减量周按比例减组，但不少于 2 组（低于 2 组没有训练意义）
+            val scaledSets = (adapted.sets * prog.volumePct / 100.0).roundToInt().coerceAtLeast(2)
             chosen[ex.id] = PlannedExercise(
                 exerciseId = ex.id,
-                sets = adapted.sets,
+                sets = scaledSets,
                 reps = adapted.reps,
                 restSec = adapted.restSec,
-                note = adapted.note,
+                note = if (prog.volumePct < 100) "${adapted.note}（本周 ${prog.volumePct}% 量）" else adapted.note,
             )
             used[ex.id] = (used[ex.id] ?: 0) + 1
             dayIds += ex.id
@@ -169,8 +194,17 @@ object Planner {
 
         // 需求2：有氧按体脂/身高体重差异分级（高体脂更多有氧），不是固定值
         val bodyFat = CalorieMath.resolveBodyFat(profile, profile.startWeightKg).first
-        val cardioMin = PlanScaler.cardioMinutes(target, bodyFat, profile.weeklyDays, profile.experience == Experience.BEGINNER)
+        val rawCardio = PlanScaler.cardioMinutes(target, bodyFat, profile.weeklyDays, profile.experience == Experience.BEGINNER)
             .let { if (target.phase == Phase.BULK) 0 else it } // 增肌期不给额外有氧
+        val cardioMin = (rawCardio * prog.volumePct / 100.0).toInt().let { if (rawCardio > 0) it.coerceAtLeast(8) else 0 }
+        val bmi = Progression.bmiOf(profile.heightCm, profile.startWeightKg)
+        val cardio = if (cardioMin > 0) CardioMath.forProfile(
+            phase = target.phase,
+            experience = profile.experience,
+            bmi = bmi,
+            minutes = cardioMin,
+            focusFull = FocusArea.FULL in profile.focus,
+        ) else null
         return PlanDay(
             index = index,
             title = title,
@@ -178,10 +212,13 @@ object Planner {
             warmupMin = 5,
             exercises = chosen.values.toList(),
             cardioMin = cardioMin,
-            cardioHint = if (cardioMin > 0) {
-                "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）"
-            } else "",
+            cardioHint = cardio?.let { CardioMath.describe(it) } ?: "",
             note = dayNote(profile, focus, cardioMin),
+            warmup = Warmup.forFocus(focus),
+            stretches = CoolDown.forFocus(focus),
+            cardio = cardio,
+            weekVolumePct = prog.volumePct,
+            progressionNote = prog.note,
         )
     }
 

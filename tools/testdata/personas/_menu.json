@@ -1,0 +1,280 @@
+{
+  "version": 2,
+  "profile": {
+    "gender": "MALE",
+    "age": 45,
+    "heightCm": 170.0,
+    "startWeightKg": 88.0,
+    "bodyFatPct": 28.0,
+    "neckCm": null,
+    "waistCm": null,
+    "hipCm": null,
+    "activity": "SEDENTARY",
+    "experience": "BEGINNER",
+    "weeklyDays": 3,
+    "goal": "M_SLIM",
+    "focus": [
+      "WAIST",
+      "BELLY"
+    ],
+    "equipment": [
+      "MAT"
+    ],
+    "targetWeightKg": 74.5,
+    "targetBodyFatPct": 15.0,
+    "ratePct": 0.5,
+    "createdAt": 1796004193746
+  },
+  "plan": {
+    "days": [
+      {
+        "index": 0,
+        "title": "上肢 A",
+        "focus": "上肢 · 胸背肩臂",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "knee_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "door_towel_pulldown",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "pike_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "table_inverted_row",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "wall_angel",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      },
+      {
+        "index": 1,
+        "title": "下肢 A",
+        "focus": "下肢 · 蹲 · 髋 · 弓步",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "bodyweight_squat",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "glute_bridge",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "reverse_lunge",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "standing_calf_raise",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          },
+          {
+            "exerciseId": "dead_bug",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      },
+      {
+        "index": 2,
+        "title": "上肢 B",
+        "focus": "上肢 · 胸背肩臂",
+        "warmupMin": 5,
+        "exercises": [
+          {
+            "exerciseId": "knee_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "door_towel_pulldown",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "pike_push_up",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "table_inverted_row",
+            "sets": 3,
+            "reps": 12,
+            "restSec": 60,
+            "note": "留 2 次余力"
+          },
+          {
+            "exerciseId": "wall_angel",
+            "sets": 3,
+            "reps": 15,
+            "restSec": 45,
+            "note": "力竭前 1–2 次停下"
+          }
+        ],
+        "cardioMin": 20,
+        "cardioHint": "快走 / 单车 / 椭圆机，强度为「能说话、不能唱歌」（约最大心率 60–70%）",
+        "note": "有氧接在力量训练后，别放在力量训练前"
+      }
+    ],
+    "rationale": "按每周 4 天安排「上/下分化」，训练日：周一、周二、周四、周五。当前阶段「减脂」：复合动作打底 + 中高次数，训练后补 15–20 分钟低强度有氧，优先保住肌肉。每周同一动作做到「+1 次」或「+2.5% 重量」即为进步；第 4 周把组数减 40% 做减量周。",
+    "generatedAt": 1796004714504,
+    "phaseNote": "减脂期：蛋白质优先，训练日不要空腹硬练。",
+    "cycleStartDate": "2026-12-01",
+    "cycleIndex": 1,
+    "skippedDates": []
+  },
+  "meals": [
+    {
+      "id": "m_啤酒_500",
+      "date": "2026-12-01",
+      "foodId": "test",
+      "name": "啤酒",
+      "meal": "LUNCH",
+      "grams": 500,
+      "kcal": 200.0,
+      "protein": 0.0,
+      "carb": 80.0,
+      "fat": 0.0
+    },
+    {
+      "id": "m_炸鸡_200",
+      "date": "2026-12-01",
+      "foodId": "test",
+      "name": "炸鸡",
+      "meal": "LUNCH",
+      "grams": 200,
+      "kcal": 556.0,
+      "protein": 40.0,
+      "carb": 30.0,
+      "fat": 36.0
+    }
+  ],
+  "logs": [
+    {
+      "date": "2026-12-01",
+      "weightKg": 88.0,
+      "bodyFatPct": 28.0,
+      "waistCm": null,
+      "note": "素材初始",
+      "source": "manual"
+    },
+    {
+      "date": "2026-11-30",
+      "weightKg": 88.4,
+      "bodyFatPct": 28.2,
+      "waistCm": null,
+      "note": "",
+      "source": "manual"
+    }
+  ],
+  "workouts": [
+    {
+      "id": "w0",
+      "date": "2026-12-01",
+      "dayIndex": 0,
+      "title": "全身 A",
+      "minutes": 12,
+      "kcal": 180,
+      "doneSets": 12,
+      "totalSets": 20,
+      "source": "manual"
+    }
+  ],
+  "waterMl": 0,
+  "draft": null,
+  "dailyActivity": [
+    {
+      "date": "2026-12-01",
+      "sleepH": 8.0,
+      "workStudyH": 8.0,
+      "choresH": 1.5,
+      "leisureH": 3.0,
+      "steps": 0,
+      "source": "estimate"
+    }
+  ],
+  "undoableWorkoutIds": [],
+  "healthProfile": {
+    "conditions": [
+      "痛风"
+    ],
+    "tabooFoods": [
+      "动物内脏",
+      "浓肉汤"
+    ],
+    "note": ""
+  },
+  "tabooReminded": [],
+  "savedMeals": [
+    {
+      "id": "m1",
+      "name": "鸡胸肉饭",
+      "grams": 0,
+      "kcal": 520,
+      "protein": 42,
+      "carb": 58,
+      "fat": 11,
+      "usedCount": 7
+    },
+    {
+      "id": "m2",
+      "name": "无糖豆浆",
+      "grams": 300,
+      "kcal": 90,
+      "protein": 9,
+      "carb": 4,
+      "fat": 4,
+      "usedCount": 3
+    }
+  ]
+}

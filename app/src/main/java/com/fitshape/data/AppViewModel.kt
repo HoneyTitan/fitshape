@@ -1,4 +1,4 @@
-package com.fitshape.data
+﻿package com.fitshape.data
 
 import android.app.Application
 import androidx.compose.runtime.getValue
@@ -186,7 +186,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val old = plan ?: return false
         // 固定 seed：同一档案条件下换轮时动作保持稳定，避免用户每次都要重新适应
         val seed = (p.createdAt / 1000L) * 31 + (old.cycleIndex + 1)
-        val next = Planner.generate(p, exercises, t, seed).copy(
+        val next = Planner.generate(p, exercises, t, seed, week = 1).copy(
             cycleStartDate = todayIso(),
             cycleIndex = old.cycleIndex + 1,
             skippedDates = emptyList(),
@@ -330,7 +330,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             note = "初始记录",
         )
         val energy = CalorieMath.target(withTarget, withTarget.startWeightKg)
-        val plan = Planner.generate(withTarget, exercises, energy, withTarget.createdAt)
+        val plan = Planner.generate(withTarget, exercises, energy, withTarget.createdAt, week = 1)
             .copy(cycleStartDate = todayIso(), cycleIndex = 1)
         mutate {
             it.copy(
@@ -346,7 +346,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val t = CalorieMath.target(p, currentWeightKg())
         // 固定 seed：同条件重新生成动作稳定，不随毫秒变化
         val seed = p.createdAt / 1000L * 17
-        val plan = Planner.generate(p, exercises, t, seed).copy(
+        val plan = Planner.generate(p, exercises, t, seed, week = 1).copy(
             cycleStartDate = todayIso(),
             cycleIndex = (this.plan?.cycleIndex ?: 0) + 1,
         )
@@ -394,6 +394,56 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun deleteMeal(id: String) = mutate { d -> d.copy(meals = d.meals.filterNot { it.id == id }) }
+
+    // ---------- 我的菜谱（自定义食物持久化） ----------
+    fun savedMeals(): List<com.fitshape.model.SavedMeal> =
+        data.savedMeals.sortedWith(compareByDescending<com.fitshape.model.SavedMeal> { it.usedCount }.thenByDescending { it.createdAt })
+
+    /** 保存自定义食物到菜谱（同名同参数不重复添加） */
+    fun saveToMenu(name: String, grams: Double, kcal: Double, protein: Double, carb: Double, fat: Double) {
+        val n = name.trim()
+        if (n.isBlank() || (kcal <= 0 && protein <= 0 && carb <= 0 && fat <= 0)) return
+        val exists = data.savedMeals.any {
+            it.name == n && kotlin.math.abs(it.kcal - kcal) < 0.5 && kotlin.math.abs(it.grams - grams) < 0.5
+        }
+        if (exists) return
+        val item = com.fitshape.model.SavedMeal(
+            id = UUID.randomUUID().toString(),
+            name = n,
+            grams = grams,
+            kcal = kcal,
+            protein = protein,
+            carb = carb,
+            fat = fat,
+            createdAt = System.currentTimeMillis(),
+        )
+        mutate { it.copy(savedMeals = it.savedMeals + item) }
+    }
+
+    fun deleteSavedMeal(id: String) = mutate { d -> d.copy(savedMeals = d.savedMeals.filterNot { it.id == id }) }
+
+    /** 把菜谱条目加进今天某一餐，并累加使用次数 */
+    fun addSavedMealToMeal(id: String, meal: MealType) {
+        val item = data.savedMeals.firstOrNull { it.id == id } ?: return
+        val entry = MealEntry(
+            id = UUID.randomUUID().toString(),
+            date = todayIso(),
+            foodId = "saved",
+            name = item.name,
+            meal = meal,
+            grams = item.grams,
+            kcal = item.kcal,
+            protein = item.protein,
+            carb = item.carb,
+            fat = item.fat,
+        )
+        mutate { d ->
+            d.copy(
+                meals = d.meals + entry,
+                savedMeals = d.savedMeals.map { if (it.id == id) it.copy(usedCount = it.usedCount + 1) else it },
+            )
+        }
+    }
 
     /** 最近一次体重变化幅度，供 UI 提示「目标已联动」 */
     var lastWeightReconciled by mutableStateOf<Pair<Double, Double>?>(null)
@@ -530,4 +580,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun storagePath(): String = store.exportPath()
+
+    /** 当前是第几周、处在适应期还是建设期 */
+    fun progressionNow(): com.fitshape.core.Progression.Plan {
+        val p = profile ?: return com.fitshape.core.Progression.of(1, com.fitshape.model.Experience.BEGINNER, 22.0)
+        val week = com.fitshape.core.Progression.weekIndexFor(plan?.cycleStartDate ?: "", todayIso())
+        val bmi = com.fitshape.core.Progression.bmiOf(p.heightCm, currentWeightKg())
+        return com.fitshape.core.Progression.of(week, p.experience, bmi)
+    }
+    /** 换一个练同一部位的动作 */
+    fun swapExercise(dayIndex: Int, fromId: String, toId: String) {
+        val p = plan ?: return
+        val days = p.days.map { d ->
+            if (d.index != dayIndex) d
+            else d.copy(exercises = d.exercises.map { pe ->
+                if (pe.exerciseId == fromId) pe.copy(exerciseId = toId) else pe
+            })
+        }
+        mutate { it.copy(plan = p.copy(days = days)) }
+    }
+    /** 给某个动作找替换候选 */
+    fun swapCandidates(fromId: String): List<com.fitshape.model.Exercise> {
+        val current = exercise(fromId) ?: return emptyList()
+        val allowed = (profile?.equipment?.map { it.id }?.toSet() ?: emptySet()) + com.fitshape.model.Equipment.FREE_WEIGHT_IDS
+        return com.fitshape.core.ExerciseSwap.alternatives(current, exercises, allowed, limit = 4)
+    }
 }

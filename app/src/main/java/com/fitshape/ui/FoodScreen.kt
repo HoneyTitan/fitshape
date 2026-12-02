@@ -28,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -192,6 +193,59 @@ fun FoodScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
             }
         }
 
+        // 我的菜谱：一次输入、长期复用
+        val menu = vm.savedMeals()
+        if (menu.isNotEmpty()) {
+            item {
+                FsCard {
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("我的菜谱", style = MaterialTheme.typography.headlineSmall)
+                                Text(
+                                    "${menu.size} 项 · 点一下就加进这一餐",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        menu.forEach { m ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(m.name, style = MaterialTheme.typography.bodyMedium)
+                                    Text(
+                                        "${m.kcal.roundToInt()} kcal · 蛋白 ${m.protein.roundToInt()} g" +
+                                            (if (m.usedCount > 0) " · 用过 ${m.usedCount} 次" else ""),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Text(
+                                    "加到午餐",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = LocalFsPalette.current.accent,
+                                    modifier = Modifier.clickNoRipple {
+                                        vm.addSavedMealToMeal(m.id, MealType.LUNCH)
+                                    },
+                                )
+                                Spacer(Modifier.width(10.dp))
+                                Text(
+                                    "删",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.clickNoRipple { vm.deleteSavedMeal(m.id) },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         item {
             Text(
                 "热量为数据库参考值，外卖与餐馆菜品油量差异可能达 ±30%。记录的目的是看趋势，不必精确到个位数。",
@@ -229,8 +283,9 @@ fun FoodScreen(vm: AppViewModel, modifier: Modifier = Modifier) {
     if (showCustom) {
         CustomFoodDialog(
             onDismiss = { showCustom = false },
-            onAdd = { name, kcal, p, c, f, meal ->
+            onAdd = { name, kcal, p, c, f, meal, save ->
                 showCustom = false
+                if (save) vm.saveToMenu(name, 0.0, kcal, p, c, f)
                 val hit = vm.checkTaboo(name).firstOrNull()
                 if (hit != null && !vm.wasRemindedToday(hit)) {
                     pendingHit = hit
@@ -420,7 +475,7 @@ private fun QuantityDialog(food: Food, onDismiss: () -> Unit, onConfirm: (Double
 @Composable
 private fun CustomFoodDialog(
     onDismiss: () -> Unit,
-    onAdd: (String, Double, Double, Double, Double, MealType) -> Unit,
+    onAdd: (String, Double, Double, Double, Double, MealType, Boolean) -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
     var kcal by remember { mutableStateOf("") }
@@ -428,6 +483,7 @@ private fun CustomFoodDialog(
     var c by remember { mutableStateOf("") }
     var f by remember { mutableStateOf("") }
     var meal by remember { mutableStateOf(MealType.LUNCH) }
+    var saveToMenu by remember { mutableStateOf(true) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("自定义食物") },
@@ -447,13 +503,29 @@ private fun CustomFoodDialog(
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     MealType.entries.forEach { m -> Pill(m.label, meal == m) { meal = m } }
                 }
+                Row(
+                    Modifier.fillMaxWidth().clickNoRipple { saveToMenu = !saveToMenu },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = saveToMenu, onCheckedChange = { saveToMenu = it })
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        "保存到我的菜谱（以后不用重新输）",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         },
         confirmButton = {
             TextButton(onClick = {
                 val k = kcal.toDoubleOrNull() ?: 0.0
                 if (name.isBlank() || k <= 0) return@TextButton
-                onAdd(name, k, p.toDoubleOrNull() ?: 0.0, c.toDoubleOrNull() ?: 0.0, f.toDoubleOrNull() ?: 0.0, meal)
+                onAdd(
+                    name, k,
+                    p.toDoubleOrNull() ?: 0.0, c.toDoubleOrNull() ?: 0.0, f.toDoubleOrNull() ?: 0.0,
+                    meal, saveToMenu,
+                )
             }) { Text("添加") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },

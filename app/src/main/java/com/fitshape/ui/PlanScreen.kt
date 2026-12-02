@@ -40,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.fitshape.core.CardioMath
+import com.fitshape.core.ExerciseSwap
 import com.fitshape.core.FatigueAdaptation
 import com.fitshape.core.PlanCycle
 import com.fitshape.core.Planner
@@ -79,6 +81,8 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
     var adaptState by remember { mutableStateOf(FatigueAdaptation.State.NORMAL) }
     var showSkipConfirm by remember { mutableStateOf(false) }
     var autoRenewed by remember { mutableStateOf(false) }
+    var swapDayIndex by remember { mutableStateOf(-1) }
+    var swapFromId by remember { mutableStateOf<String?>(null) }
 
     // 一轮练完自动续轮（软件自己发现并更新）
     LaunchedEffect(vm.data.workouts.size, plan?.cycleStartDate) {
@@ -177,6 +181,7 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
                         expanded = if (open) expanded - day.index else expanded + day.index
                     },
                     onStart = { onStartWorkout(day) },
+                    onSwap = { fromId -> swapDayIndex = day.index; swapFromId = fromId },
                 )
             }
         }
@@ -252,6 +257,50 @@ fun PlanScreen(vm: AppViewModel, modifier: Modifier = Modifier, onStartWorkout: 
         }
     }
 
+    val fromId = swapFromId
+    if (fromId != null) {
+        val candidates = vm.swapCandidates(fromId)
+        val current = vm.exercise(fromId)
+        AlertDialog(
+            onDismissRequest = { swapFromId = null },
+            title = { Text("\u6362\u4e00\u4e2a\u52a8\u4f5c") },
+            text = {
+                Column {
+                    Text(
+                        "\u5f53\u524d\uff1a${current?.name ?: fromId}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    if (candidates.isEmpty()) {
+                        Text(
+                            "\u6682\u65f6\u6ca1\u6709\u5408\u9002\u7684\u66ff\u4ee3\u52a8\u4f5c\uff08\u53d7\u73b0\u6709\u5668\u68b0\u9650\u5236\uff09\u3002",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    candidates.forEach { alt ->
+                        Column(
+                            Modifier.fillMaxWidth()
+                                .clickNoRipple {
+                                    vm.swapExercise(swapDayIndex, fromId, alt.id)
+                                    swapFromId = null
+                                }
+                                .padding(vertical = 9.dp),
+                        ) {
+                            Text(alt.name, style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                ExerciseSwap.reasonFor(current!!, alt),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { swapFromId = null }) { Text("\u53d6\u6d88") } },
+        )
+    }
+
     if (showSkipConfirm) {
         AlertDialog(
             onDismissRequest = { showSkipConfirm = false },
@@ -316,6 +365,7 @@ private fun DayCard(
     estimateKcal: Int,
     onToggle: () -> Unit,
     onStart: () -> Unit,
+    onSwap: (fromId: String) -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val palette = LocalFsPalette.current
@@ -351,7 +401,36 @@ private fun DayCard(
 
             AnimatedVisibility(open) {
                 Column {
-                    Spacer(Modifier.height(14.dp))
+                    // 本周训练量说明（适应期/减量周会显著不同）
+                    if (day.progressionNote.isNotBlank()) {
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            day.progressionNote,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (day.weekVolumePct < 100) palette.peach else scheme.onSurfaceVariant,
+                        )
+                    }
+
+                    // 练前热身
+                    if (day.warmup.isNotEmpty()) {
+                        Spacer(Modifier.height(14.dp))
+                        Caps("练前热身 · ${day.warmup.sumOf { it.seconds } / 60 + 1} 分钟")
+                        Spacer(Modifier.height(6.dp))
+                        day.warmup.forEach { m ->
+                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                Text(
+                                    "${m.name} ${m.seconds}s",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = scheme.onSurface,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(16.dp))
+                    Caps("正式训练")
+                    Spacer(Modifier.height(4.dp))
                     day.exercises.forEach { p ->
                         Row(
                             Modifier.fillMaxWidth().padding(vertical = 7.dp),
@@ -365,23 +444,65 @@ private fun DayCard(
                                 )
                             }
                             Text(
-                                "${p.sets} × ${p.reps}",
+                                "${p.sets} \u00d7 ${p.reps}",
                                 style = MaterialTheme.typography.labelLarge,
+                                color = scheme.onSurfaceVariant,
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                "\u6362",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = palette.accent,
+                                modifier = Modifier.clickNoRipple { onSwap(p.exerciseId) },
+                            )
+                        }
+                    }
+
+                    // 有氧：把坡度/配速/阻力写出来，并给出按参数算的消耗
+                    val cardio = day.cardio
+                    if (cardio != null && cardio.minutes > 0) {
+                        Spacer(Modifier.height(14.dp))
+                        Caps("\u6709\u6c27")
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            CardioMath.describe(cardio),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = scheme.onSurface,
+                        )
+                        Text(
+                            "\u9884\u8ba1\u6d88\u8017\u7ea6 ${CardioMath.kcal(cardio, 70.0)} kcal",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.lime,
+                        )
+                        if (cardio.note.isNotBlank()) {
+                            Text(
+                                cardio.note,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = scheme.onSurfaceVariant,
                             )
                         }
                     }
-                    if (day.cardioMin > 0) {
+
+                    // 练后拉伸
+                    if (day.stretches.isNotEmpty()) {
+                        Spacer(Modifier.height(14.dp))
+                        Caps("\u7ec3\u540e\u62c9\u4f38 · ${day.stretches.sumOf { it.seconds } / 60 + 1} 分钟")
                         Spacer(Modifier.height(6.dp))
-                        Text(
-                            "+ 有氧 ${day.cardioMin} 分钟",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = palette.lime,
-                        )
+                        day.stretches.forEach { m ->
+                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                                Text(
+                                    "${m.name} ${m.seconds}s",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = scheme.onSurface,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
                     }
-                    Spacer(Modifier.height(14.dp))
+
+                    Spacer(Modifier.height(16.dp))
                     PrimaryButton(
-                        if (done) "再练一次" else "开始这次训练",
+                        if (done) "\u518d\u7ec3\u4e00\u6b21" else "\u5f00\u59cb\u8fd9\u6b21\u8bad\u7ec3",
                         Modifier.fillMaxWidth(),
                         icon = Icons.Rounded.PlayArrow,
                     ) { onStart() }

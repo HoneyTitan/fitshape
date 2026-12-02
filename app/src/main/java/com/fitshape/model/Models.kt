@@ -308,6 +308,16 @@ data class PlanDay(
     val cardioMin: Int = 0,
     val cardioHint: String = "",
     val note: String = "",
+    /** 练前热身（动态活动） */
+    val warmup: List<com.fitshape.core.Movement> = emptyList(),
+    /** 练后拉伸（静态保持） */
+    val stretches: List<com.fitshape.core.Movement> = emptyList(),
+    /** 有氧处方：含坡度/配速/阻力，可据此算消耗 */
+    val cardio: com.fitshape.core.CardioBlock? = null,
+    /** 本周训练量百分比（适应期 <100，减量周更低） */
+    val weekVolumePct: Int = 100,
+    /** 本周处在适应期/建设期/减量周的说明 */
+    val progressionNote: String = "",
 )
 
 @Serializable
@@ -383,4 +393,25 @@ data class AppData(
     val tabooReminded: List<String> = emptyList(),
     /** 用户自定义的更新清单地址；空则回退到内置 strings.xml 配置 */
     val updateManifestUrl: String = "",
+    /** 我的菜谱：用户自定义过的食物，可重复使用，只增删由用户决定 */
+    val savedMeals: List<SavedMeal> = emptyList(),
+)
+
+/**
+ * 我的菜谱条目。
+ * 用户反馈：自定义餐饮每次都要重新输参数，所以允许「保存下来一直用」。
+ */
+@Serializable
+data class SavedMeal(
+    val id: String,
+    val name: String,
+    /** 一份的重量（g）；按份记录时可为 0 */
+    val grams: Double = 0.0,
+    val kcal: Double,
+    val protein: Double = 0.0,
+    val carb: Double = 0.0,
+    val fat: Double = 0.0,
+    val createdAt: Long = 0L,
+    /** 用过几次，列表按常用排序 */
+    val usedCount: Int = 0,
 )
