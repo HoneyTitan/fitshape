@@ -1,4 +1,4 @@
-package com.fitshape.ui
+﻿package com.fitshape.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -39,7 +39,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.platform.LocalContext
-import com.fitshape.data.BodyOutlines
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -475,11 +474,11 @@ fun MacroBar(label: String, current: Double, goal: Double, color: Color) {
     }
 }
 
-// ---------------- 身材剪影（真实人体轮廓线） ----------------
+// ---------------- 身材剪影（男/女纯轮廓线） ----------------
 /**
- * 只描边、不填充的人体轮廓。
- * 几何来自 MIT 许可的解剖路径，按肌群分块——肌肉量越高，画出的肌群分界越多、线越重，
- * 于是同一套解剖下能表达「清瘦 → 大肌肉」的递进，而不是四个一模一样的图形。
+ * 人体轮廓：只画一圈闭合剪影线，不带胸肌腹肌等内部细节。
+ * 图形是预渲染的白色描边 PNG（来源见 docs/THIRD-PARTY.md），运行时用 ColorFilter 染色，
+ * 这样「验证过的图」与「用户看到的图」完全一致，不依赖小尺寸下的路径缩放。
  */
 @Composable
 fun BodySilhouette(
@@ -488,64 +487,29 @@ fun BodySilhouette(
     color: Color = LocalFsPalette.current.accent,
     showGround: Boolean = true,
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val outline = remember(goal.gender) {
-        if (goal.gender == Gender.MALE) BodyOutlines.male(context) else BodyOutlines.female(context)
+    val res = if (goal.gender == Gender.MALE) {
+        com.fitshape.R.drawable.body_contour_male
+    } else {
+        com.fitshape.R.drawable.body_contour_female
     }
-    val groups = remember(outline, goal.muscleBias) {
-        BodyOutlines.visibleGroups(outline, goal.muscleBias)
-    }
-    // 预先把矢量路径建一次，避免每帧重建上万个点
-    val cached = remember(outline, groups) {
-        groups.map { g ->
-            g.paths.map { flat ->
-                Path().apply {
-                    var i = 0
-                    while (i + 1 < flat.size) {
-                        val x = flat[i]
-                        val y = flat[i + 1]
-                        if (i == 0) moveTo(x, y) else lineTo(x, y)
-                        i += 2
-                    }
-                }
-            }
-        }
-    }
-    val vbW = outline.viewBox.getOrElse(0) { 724f }
-    val vbH = outline.viewBox.getOrElse(1) { 1448f }
-    // 肌肉量 → 线条浓度；肩宽 → 轻微横向拉伸，保留解剖不变形
-    val alpha = (0.42f + goal.muscleBias * 0.125f).coerceIn(0.42f, 1f)
-    val stretch = (0.95f + (goal.shoulder - 1f) * 0.30f).coerceIn(0.94f, 1.10f)
-    // 肌肉量也影响线宽：越壮线条越重，四条并排时才看得出递进
-    val weightScale = (0.72f + goal.muscleBias * 0.09f).coerceIn(0.72f, 1.18f)
+    // 目标之间用浓度与极轻微横向拉伸区分，轮廓本身不再承载「肌肉量」
+    val alpha = (0.66f + goal.muscleBias * 0.06f).coerceIn(0.66f, 1f)
+    val stretch = (0.97f + (goal.shoulder - 1f) * 0.14f).coerceIn(0.96f, 1.04f)
 
-    Canvas(modifier) {
-        if (cached.isEmpty() || vbW <= 0f || vbH <= 0f) return@Canvas
-        val base = minOf(size.width / vbW, size.height / vbH)
-        val dx = (size.width - vbW * base * stretch) / 2f
-        val dy = (size.height - vbH * base) / 2f
-        val strokeW = (size.minDimension * 0.0075f * weightScale).coerceAtLeast(1.0.dp.toPx())
-
-        if (showGround) {
-            drawLine(
-                color = color.copy(alpha = color.alpha * 0.20f),
-                start = Offset(size.width * 0.24f, size.height * 0.985f),
-                end = Offset(size.width * 0.76f, size.height * 0.985f),
-                strokeWidth = strokeW,
-                cap = StrokeCap.Round,
-            )
-        }
-        withTransform({
-            translate(dx, dy)
-            scale(base * stretch, base, pivot = Offset.Zero)
-        }) {
-            val style = Stroke(width = strokeW / base, cap = StrokeCap.Round, join = StrokeJoin.Round)
-            cached.forEach { subs ->
-                subs.forEach { path -> drawPath(path, color = color.copy(alpha = alpha), style = style) }
-            }
-        }
+    Box(modifier, contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(res),
+            contentDescription = null,
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(color.copy(alpha = alpha)),
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().graphicsLayer {
+                scaleX = stretch
+            },
+        )
     }
 }
+
+
 
 @Composable
 fun LineChart(
