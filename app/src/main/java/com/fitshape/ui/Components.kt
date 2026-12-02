@@ -488,9 +488,9 @@ fun BodySilhouette(
     showGround: Boolean = true,
 ) {
     val res = if (goal.gender == Gender.MALE) {
-        com.fitshape.R.drawable.body_contour_male
+        com.fitshape.R.drawable.body_contour_male_figure
     } else {
-        com.fitshape.R.drawable.body_contour_female
+        com.fitshape.R.drawable.body_contour_female_figure
     }
     // 目标之间用浓度与极轻微横向拉伸区分，轮廓本身不再承载「肌肉量」
     val alpha = (0.66f + goal.muscleBias * 0.06f).coerceIn(0.66f, 1f)

@@ -1,4 +1,4 @@
-package com.fitshape.ui
+﻿package com.fitshape.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
@@ -86,7 +86,7 @@ fun ProfileScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         BodySilhouette(
                             goal = goal,
-                            modifier = Modifier.height(112.dp).width(74.dp),
+                            modifier = Modifier.height(140.dp).width(84.dp),
                             color = palette.accent,
                             showGround = false,
                         )
