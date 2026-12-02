@@ -481,11 +481,13 @@ fun BodySilhouette(
 ) {
     Canvas(modifier) {
         val g = if (goal.gender == Gender.MALE) 1f else 0.86f
+        // 按肌肉倾向给深浅：清瘦最浅、大肌肉最深，四张卡一眼看出递进
+        val weight = (0.46f + goal.muscleBias * 0.11f).coerceIn(0.46f, 1f)
         drawFigure(
             shoulder = goal.shoulder * g,
             waist = goal.waist,
             hip = goal.hip * (if (goal.gender == Gender.FEMALE) 1.06f else 0.98f),
-            color = color,
+            color = color.copy(alpha = weight),
             ground = showGround,
         )
     }
@@ -495,137 +497,75 @@ private fun DrawScope.drawFigure(shoulder: Float, waist: Float, hip: Float, colo
     val w = size.width
     val h = size.height
     val cx = w / 2f
-    val headR = h * 0.055f
+    val stroke = (w * 0.020f).coerceAtLeast(1.4.dp.toPx())
+    val headR = h * 0.052f
     val headY = h * 0.085f
-    val shoulderY = h * 0.185f
-    val waistY = h * 0.385f
+    val shoulderY = h * 0.195f
+    val waistY = h * 0.395f
     val hipY = h * 0.475f
-    val crotchY = h * 0.545f
-    val kneeY = h * 0.735f
-    val ankleY = h * 0.945f
+    val kneeY = h * 0.725f
+    val ankleY = h * 0.935f
     val shHalf = w * 0.170f * shoulder
-    val waistHalf = w * 0.100f * waist
+    val waistHalf = w * 0.098f * waist
     val hipHalf = w * 0.132f * hip
 
     if (ground) {
-        // 柔和投影，代替原来那条生硬的横线
-        drawOval(
-            color = color.copy(alpha = 0.10f),
-            topLeft = Offset(cx - w * 0.20f, h * 0.945f),
-            size = Size(w * 0.40f, h * 0.030f),
+        drawLine(
+            color = color.copy(alpha = color.alpha * 0.35f),
+            start = Offset(cx - w * 0.13f, h * 0.965f),
+            end = Offset(cx + w * 0.13f, h * 0.965f),
+            strokeWidth = stroke * 0.6f,
+            cap = StrokeCap.Round,
         )
     }
 
-    // ---- 躯干：贝塞尔收腰，肩→腰→髋连续过渡 ----
-    val torso = Path().apply {
-        moveTo(cx - shHalf, shoulderY)
-        // 肩→腰（外侧微收）
-        cubicTo(
-            cx - shHalf * 1.02f, shoulderY + (waistY - shoulderY) * 0.45f,
-            cx - waistHalf * 1.35f, waistY - h * 0.05f,
-            cx - waistHalf, waistY,
-        )
-        // 腰→髋
-        cubicTo(
-            cx - waistHalf * 0.95f, waistY + (hipY - waistY) * 0.55f,
-            cx - hipHalf * 0.98f, hipY - h * 0.02f,
-            cx - hipHalf, hipY,
-        )
-        // 髋→裆
-        cubicTo(
-            cx - hipHalf * 0.72f, hipY + h * 0.03f,
-            cx - hipHalf * 0.45f, crotchY - h * 0.01f,
-            cx - hipHalf * 0.30f, crotchY,
-        )
-        lineTo(cx + hipHalf * 0.30f, crotchY)
-        cubicTo(
-            cx + hipHalf * 0.45f, crotchY - h * 0.01f,
-            cx + hipHalf * 0.72f, hipY + h * 0.03f,
-            cx + hipHalf, hipY,
-        )
-        cubicTo(
-            cx + hipHalf * 0.98f, hipY - h * 0.02f,
-            cx + waistHalf * 0.95f, waistY + (hipY - waistY) * 0.55f,
-            cx + waistHalf, waistY,
-        )
-        cubicTo(
-            cx + waistHalf * 1.35f, waistY - h * 0.05f,
-            cx + shHalf * 1.02f, shoulderY + (waistY - shoulderY) * 0.45f,
-            cx + shHalf, shoulderY,
-        )
-        // 斜方肌收向颈部
-        cubicTo(
-            cx + shHalf * 0.55f, shoulderY - h * 0.022f,
-            cx + w * 0.045f, shoulderY - h * 0.034f,
-            cx + w * 0.030f, shoulderY - h * 0.045f,
-        )
-        lineTo(cx - w * 0.030f, shoulderY - h * 0.045f)
-        cubicTo(
-            cx - w * 0.045f, shoulderY - h * 0.034f,
-            cx - shHalf * 0.55f, shoulderY - h * 0.022f,
-            cx - shHalf, shoulderY,
-        )
-        close()
-    }
-    drawPath(torso, color = color.copy(alpha = 0.94f))
+    // 头：空心圆（线性风格不填色）
+    drawCircle(color = color, radius = headR, center = Offset(cx, headY), style = Stroke(width = stroke))
 
-    // ---- 头：略呈竖椭圆，和颈自然衔接 ----
-    drawOval(
-        color = color,
-        topLeft = Offset(cx - headR * 0.86f, headY - headR),
-        size = Size(headR * 1.72f, headR * 2.05f),
+    // 肩线
+    drawLine(color, Offset(cx - shHalf, shoulderY), Offset(cx + shHalf, shoulderY), stroke, StrokeCap.Round)
+    // 躯干：肩→腰→髋，两侧各两段
+    for (sign in listOf(-1f, 1f)) {
+        drawLine(
+            color,
+            Offset(cx + sign * shHalf, shoulderY),
+            Offset(cx + sign * waistHalf, waistY),
+            stroke, StrokeCap.Round,
+        )
+        drawLine(
+            color,
+            Offset(cx + sign * waistHalf, waistY),
+            Offset(cx + sign * hipHalf, hipY),
+            stroke, StrokeCap.Round,
+        )
+    }
+    // 髋线（只画中间一段，两侧留给腿）
+    drawLine(
+        color,
+        Offset(cx - hipHalf * 0.52f, hipY),
+        Offset(cx + hipHalf * 0.52f, hipY),
+        stroke, StrokeCap.Round,
     )
 
-    // ---- 四肢：锥形，腕踝细、肩髋粗 ----
-    val armThick = shHalf * 0.30f
-    val legThick = hipHalf * 0.44f
     for (sign in listOf(-1f, 1f)) {
-        // 手臂：肩 → 肘 → 腕，肘部略外展，符合自然站姿
-        val shoulderP = Offset(cx + sign * shHalf * 0.94f, shoulderY + h * 0.012f)
-        val elbow = Offset(cx + sign * (shHalf * 1.02f), h * 0.335f)
-        val wrist = Offset(cx + sign * (shHalf * 0.90f), h * 0.485f)
-        taperedLimb(shoulderP, elbow, armThick, armThick * 0.78f, color)
-        taperedLimb(elbow, wrist, armThick * 0.78f, armThick * 0.52f, color)
-        // 手
-        drawOval(
-            color = color,
-            topLeft = Offset(wrist.x - armThick * 0.40f, wrist.y - armThick * 0.30f),
-            size = Size(armThick * 0.80f, armThick * 0.95f),
-        )
+        // 手臂：肩 → 肘（略外展）→ 腕
+        val shoulderP = Offset(cx + sign * shHalf * 0.92f, shoulderY + h * 0.008f)
+        val elbow = Offset(cx + sign * shHalf * 1.00f, h * 0.345f)
+        val wrist = Offset(cx + sign * shHalf * 0.88f, h * 0.505f)
+        drawLine(color, shoulderP, elbow, stroke, StrokeCap.Round)
+        drawLine(color, elbow, wrist, stroke, StrokeCap.Round)
 
-        // 腿：髋 → 膝 → 踝
-        val hipP = Offset(cx + sign * hipHalf * 0.62f, hipY + h * 0.010f)
-        val knee = Offset(cx + sign * hipHalf * 0.70f, kneeY)
-        val ankle = Offset(cx + sign * hipHalf * 0.52f, ankleY)
-        taperedLimb(hipP, knee, legThick, legThick * 0.72f, color)
-        taperedLimb(knee, ankle, legThick * 0.72f, legThick * 0.44f, color)
-        // 脚：横向椭圆，让站姿落地
-        drawOval(
-            color = color,
-            topLeft = Offset(ankle.x - legThick * 0.46f, ankle.y - h * 0.004f),
-            size = Size(legThick * 0.98f, h * 0.020f),
+        // 腿：髋 → 膝 → 踝，再一段脚掌
+        val hipP = Offset(cx + sign * hipHalf * 0.50f, hipY)
+        val knee = Offset(cx + sign * hipHalf * 0.58f, kneeY)
+        val ankle = Offset(cx + sign * hipHalf * 0.44f, ankleY)
+        drawLine(color, hipP, knee, stroke, StrokeCap.Round)
+        drawLine(color, knee, ankle, stroke, StrokeCap.Round)
+        drawLine(
+            color, ankle, Offset(cx + sign * hipHalf * 0.72f, ankleY),
+            stroke * 0.85f, StrokeCap.Round,
         )
     }
-}
-
-/** 锥形肢体：两端半径不同的胶囊，避免「等宽棍子」的廉价感 */
-private fun DrawScope.taperedLimb(a: Offset, b: Offset, wa: Float, wb: Float, color: Color) {
-    val dx = b.x - a.x
-    val dy = b.y - a.y
-    val len = kotlin.math.hypot(dx, dy)
-    if (len < 0.001f || wa <= 0f) return
-    val nx = -dy / len
-    val ny = dx / len
-    val path = Path().apply {
-        moveTo(a.x + nx * wa, a.y + ny * wa)
-        lineTo(b.x + nx * wb, b.y + ny * wb)
-        lineTo(b.x - nx * wb, b.y - ny * wb)
-        lineTo(a.x - nx * wa, a.y - ny * wa)
-        close()
-    }
-    drawPath(path, color = color)
-    drawCircle(color, radius = wa, center = a)
-    drawCircle(color, radius = wb, center = b)
 }
 
 @Composable
